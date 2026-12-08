@@ -223,16 +223,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  /* ---------- reading progress ----------
-     The bar is animated by a CSS scroll timeline, so this only has to
-     put the element on the page. No scroll listener, no per-frame work. */
-  if (document.querySelector('.study-hero, .hero')) {
-    const bar = document.createElement('div');
-    bar.className = 'progress';
-    bar.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(bar);
-  }
-
   /* ---------- helpers ---------- */
   const money = (n) => '$' + n.toLocaleString('en-US');
   const bump = (el) => {
@@ -349,6 +339,46 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape') { closeAll(); }
   });
   window.addEventListener('hashchange', function () { closeAll(); });
+})();
+
+/* Phone menu: a hamburger bubble that shows and hides the nav links.
+   Added here rather than in each page's markup, so pages without
+   scripting keep their links laid out in a row. The CSS only folds the
+   links away on narrow screens, so on desktop the button stays hidden. */
+(function () {
+  var nav = document.querySelector('.site-nav');
+  if (!nav) return;
+  var wrap = nav.querySelector('.wrap');
+  var links = nav.querySelector('.links');
+  if (!wrap || !links) return;
+  links.id = links.id || 'site-links';
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'nav-toggle';
+  btn.setAttribute('aria-controls', links.id);
+  btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-label', 'Menu');
+  btn.innerHTML = '<span class="bars" aria-hidden="true"></span>';
+  wrap.appendChild(btn);
+  function set(open) {
+    nav.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+  }
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    set(!nav.classList.contains('menu-open'));
+  });
+  links.addEventListener('click', function (e) {
+    if (e.target.closest('a')) set(false);
+  });
+  document.addEventListener('click', function (e) {
+    if (!links.contains(e.target)) set(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('menu-open')) { set(false); btn.focus(); }
+  });
+  window.addEventListener('hashchange', function () { set(false); });
+  window.matchMedia('(min-width:561px)').addEventListener('change', function (m) { if (m.matches) set(false); });
 })();
 
 /* Mail links. Hosted as its own page, a mailto: link opens the visitor's

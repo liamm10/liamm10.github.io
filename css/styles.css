@@ -95,6 +95,12 @@
   --wide:1400px;
   --col:660px;
   --gutter:clamp(1.25rem,5vw,4rem);
+  /* The header and footer run full width, a flat 16px in from the
+     window edge, after the Muro Studio reference. Page content keeps
+     the centred --max column above. --chrome caps them so on very
+     wide screens they don't drift far from the content. */
+  --nav-inset:16px;
+  --chrome:1600px;
 
   --ease-out:cubic-bezier(.22,.61,.36,1);
   --ease-spring:cubic-bezier(.34,1.32,.64,1);
@@ -237,57 +243,66 @@ html.js .rw.in .w{opacity:1;transform:none;}
 /* =========================================================
    NAV
    ========================================================= */
+/* The header is a row of floating bubbles rather than a bar: no
+   background of its own, so the page shows between the pills. The
+   strip itself ignores the pointer, so content under the gaps stays
+   clickable; only the bubbles take clicks. */
 .site-nav{
   position:sticky;top:0;z-index:60;
-  background:rgba(245,244,240,.82);
-  backdrop-filter:blur(14px) saturate(150%);
-  border-bottom:1px solid var(--edge);
+  pointer-events:none;
 }
-.site-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:62px;}
+.site-nav .wrap{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  max-width:var(--chrome);padding:var(--nav-inset);
+}
+.site-nav .brand,
+.site-nav .links > a,
+.site-nav .dd-btn,
+.site-nav .nav-toggle{
+  pointer-events:auto;
+  display:inline-flex;align-items:center;
+  padding:.5rem 1rem;border-radius:999px;
+  background:rgba(245,244,240,.9);
+  backdrop-filter:blur(14px) saturate(150%);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);
+  border:1px solid var(--edge);
+  box-shadow:0 1px 2px rgba(22,22,20,.04),0 8px 22px -14px rgba(22,22,20,.28);
+  transition:color .18s ease,background-color .18s ease,border-color .18s ease,transform .18s var(--ease-out);
+}
 .site-nav .brand{
   font-family:var(--display);font-weight:600;font-size:.98rem;
   letter-spacing:-0.013em;text-decoration:none;white-space:nowrap;
 }
 .site-nav .links{
-  display:flex;gap:clamp(.85rem,2.4vw,1.8rem);
+  display:flex;align-items:center;gap:.4rem;
   font-family:var(--ui);font-size:.9rem;letter-spacing:0;
 }
 .site-nav .links a{
   position:relative;text-decoration:none;color:var(--fg-faint);
-  padding:.3rem 0;transition:color .18s ease;white-space:nowrap;
+  white-space:nowrap;
 }
-.site-nav .links a::after{
-  content:'';position:absolute;left:0;right:0;bottom:0;height:1px;
-  background:var(--ac);transform:scaleX(0);transform-origin:left;
-  transition:transform .28s var(--ease-out);
-}
-.site-nav .links a:hover{color:var(--fg);}
-.site-nav .links a:hover::after,
-.site-nav .links a.active::after{transform:scaleX(1);}
-.site-nav .links a.active{color:var(--fg);}
+.site-nav .brand:hover,
+.site-nav .links > a:hover,
+.site-nav .dd-btn:hover{background:var(--bg-2);color:var(--fg);transform:translateY(-1px);}
+.site-nav .links > a.active,
+.site-nav .dd-btn.active{background:var(--fg);border-color:var(--fg);color:var(--bg);}
+.site-nav .links > a.active:hover,
+.site-nav .dd-btn.active:hover{background:var(--fg);color:var(--bg);}
 /* About groups the three pages that answer "who is this": the person,
    the freelance offer, and the music. One trigger, one menu. Opens on
    hover for a fine pointer, on click or tap everywhere, and on keyboard
    focus, so no input method is locked out of it. */
 .site-nav .dd{position:relative;}
 .site-nav .dd-btn{
-  position:relative;display:inline-flex;align-items:center;gap:.35rem;
+  position:relative;gap:.35rem;
   font:inherit;letter-spacing:inherit;color:var(--fg-faint);
-  background:none;border:0;padding:.3rem 0;cursor:pointer;white-space:nowrap;
-  transition:color .18s ease;
-}
-.site-nav .dd-btn::after{
-  content:'';position:absolute;left:0;right:0;bottom:0;height:1px;
-  background:var(--ac);transform:scaleX(0);transform-origin:left;
-  transition:transform .28s var(--ease-out);
+  cursor:pointer;white-space:nowrap;
 }
 .site-nav .dd-btn .chev{font-size:.62em;transition:transform .22s var(--ease-out);}
-.site-nav .dd-btn:hover,
-.site-nav .dd-btn.active,
-.site-nav .dd.open .dd-btn{color:var(--fg);}
-.site-nav .dd-btn.active::after{transform:scaleX(1);}
+.site-nav .dd.open .dd-btn:not(.active){background:var(--bg-2);color:var(--fg);}
 .site-nav .dd.open .chev{transform:rotate(180deg);}
 .site-nav .dd-menu{
+  pointer-events:auto;
   position:absolute;top:calc(100% + .7rem);left:-.8rem;z-index:61;
   display:grid;min-width:176px;padding:.35rem;
   background:var(--bg-2);border:1px solid var(--edge-2);border-radius:var(--r-sm);
@@ -327,8 +342,62 @@ html.js .rw.in .w{opacity:1;transform:none;}
   .site-nav .dd.open .dd-menu,.site-nav .dd:focus-within .dd-menu{transform:translateX(-50%);}}
 @media (max-width:620px){.site-nav .links{font-size:.84rem;}}
 @media (max-width:560px){
-  .site-nav .wrap{flex-wrap:wrap;height:auto;padding-top:.7rem;padding-bottom:.55rem;gap:.45rem;}
-  .site-nav .links{width:100%;justify-content:space-between;gap:.4rem;}
+  .site-nav .wrap{flex-wrap:wrap;gap:.4rem;}
+  .site-nav .links{width:100%;gap:.35rem;}
+  .site-nav .links > a,.site-nav .dd-btn{padding:.45rem .8rem;}
+}
+
+/* Phones: the links fold behind a round hamburger bubble, added by
+   main.js (so without scripting the links simply stay laid out in a
+   row, as above). Open, they drop down as a right-aligned stack of
+   bubbles, and the About group is flattened into its three pages so
+   there is never a menu inside a menu. */
+.site-nav .nav-toggle{display:none;}
+@media (max-width:560px){
+  html.js .site-nav .wrap{flex-wrap:nowrap;position:relative;}
+  html.js .site-nav .nav-toggle{
+    display:inline-flex;justify-content:center;padding:0;
+    width:44px;height:44px;flex:none;cursor:pointer;color:var(--fg);
+  }
+  html.js .nav-toggle .bars{position:relative;width:16px;height:10px;}
+  html.js .nav-toggle .bars::before,
+  html.js .nav-toggle .bars::after{
+    content:'';position:absolute;left:0;right:0;height:1.5px;border-radius:2px;
+    background:currentColor;transition:transform .24s var(--ease-out),top .24s var(--ease-out);
+  }
+  html.js .nav-toggle .bars::before{top:1px;}
+  html.js .nav-toggle .bars::after{top:7.5px;}
+  html.js .site-nav.menu-open .nav-toggle{background:var(--fg);border-color:var(--fg);color:var(--bg);}
+  html.js .site-nav.menu-open .nav-toggle .bars::before{top:4.25px;transform:rotate(45deg);}
+  html.js .site-nav.menu-open .nav-toggle .bars::after{top:4.25px;transform:rotate(-45deg);}
+
+  html.js .site-nav .links{
+    position:absolute;top:calc(100% - .4rem);right:var(--nav-inset);width:auto;
+    flex-direction:column;align-items:flex-end;gap:.4rem;font-size:1rem;
+    opacity:0;visibility:hidden;transform:translateY(-6px);
+    transition:opacity .2s var(--ease-out),transform .2s var(--ease-out),visibility 0s linear .2s;
+  }
+  html.js .site-nav.menu-open .links{
+    opacity:1;visibility:visible;transform:none;
+    transition:opacity .2s var(--ease-out),transform .2s var(--ease-out);
+  }
+  html.js .site-nav .dd,
+  html.js .site-nav .dd-menu{display:contents;visibility:inherit;opacity:1;transform:none;}
+  html.js .site-nav .dd-btn,
+  html.js .site-nav .dd-menu::before{display:none;}
+  html.js .site-nav .links > a,
+  html.js .site-nav .dd-menu a{
+    pointer-events:auto;display:inline-flex;align-items:center;
+    padding:.65rem 1.2rem;border-radius:999px;color:var(--fg-soft);
+    background:rgba(245,244,240,.94);
+    backdrop-filter:blur(14px) saturate(150%);
+    -webkit-backdrop-filter:blur(14px) saturate(150%);
+    border:1px solid var(--edge);
+    box-shadow:0 1px 2px rgba(22,22,20,.04),0 8px 22px -14px rgba(22,22,20,.28);
+  }
+  html.js .site-nav .dd-menu a.active::after{display:none;}
+  html.js .site-nav .links > a.active,
+  html.js .site-nav .dd-menu a.active{background:var(--fg);border-color:var(--fg);color:var(--bg);}
 }
 
 /* =========================================================
@@ -387,9 +456,8 @@ html.js .rw.in .w{opacity:1;transform:none;}
     repeating-linear-gradient(to bottom, var(--rail) 0 1px, transparent 1px var(--cell));
 }
 /* Parallax on scroll, driven by the native scroll timeline. This site
-   does not use scroll listeners - the case-study progress bar was
-   converted off one for the same reason - so the shelf moves the same
-   way: no JS, no per-frame work, and simply static where the timeline
+   does not use scroll listeners, so the shelf moves without
+   them: no JS, no per-frame work, and simply static where the timeline
    is unsupported. */
 @supports (animation-timeline:scroll()){
   @media (prefers-reduced-motion:no-preference){
@@ -468,7 +536,7 @@ html.js .rw.in .w{opacity:1;transform:none;}
 .hero-box{
   width:100%;max-width:700px;text-align:center;
   padding:clamp(2rem,5vw,3.2rem) clamp(1.3rem,4vw,3rem);
-  background:rgba(245,244,240,.72);
+  background:rgba(245,244,240,.9);
   -webkit-backdrop-filter:blur(12px) saturate(140%);
   backdrop-filter:blur(12px) saturate(140%);
   border:1px solid var(--edge-2);border-radius:var(--r-card);
@@ -1566,6 +1634,7 @@ tr[data-optional].on .opt-toggle::after{
 
 .site-footer{border-top:1px solid var(--edge);padding:2.5rem 0 3rem;}
 .site-footer .wrap{
+  max-width:var(--chrome);padding-left:var(--nav-inset);padding-right:var(--nav-inset);
   display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;
   font-family:var(--mono);font-size:.7rem;letter-spacing:.04em;color:var(--fg-faint);
 }
@@ -1656,25 +1725,6 @@ html.js .reveal.in .mock{opacity:1;transform:none;}
 .study-hero .lede{animation:riseIn .8s var(--ease-out) both .38s;}
 .hero-box .eyebrow{animation:riseIn .7s var(--ease-out) both .05s;}
 .hero-box .lede{animation:riseIn .8s var(--ease-out) both .38s;}
-
-/* Reading progress on the long case studies, driven by the native
-   scroll timeline. No scroll listener, no per-frame JS. Where
-   animation-timeline is unsupported the bar simply stays at zero
-   width, which is a missing enhancement rather than a broken one. */
-.progress{
-  position:fixed;top:0;left:0;height:2px;width:100%;
-  transform:scaleX(0);transform-origin:0 50%;
-  background:var(--ac);z-index:70;
-}
-@supports (animation-timeline:scroll()){
-  @media (prefers-reduced-motion:no-preference){
-    .progress{
-      animation:progressGrow linear both;
-      animation-timeline:scroll(root block);
-    }
-  }
-}
-@keyframes progressGrow{from{transform:scaleX(0);}to{transform:scaleX(1);}}
 
 /* =========================================================
    ONE INTERACTIVE ACCENT
