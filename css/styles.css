@@ -437,9 +437,14 @@ html.js .rw.in .w{opacity:1;transform:none;}
     border:1px solid var(--edge);
     box-shadow:0 1px 2px rgba(22,22,20,.04),0 8px 22px -14px rgba(22,22,20,.28);
   }
-  html.js .site-nav .dd-menu a.active::after{display:none;}
+  /* The current page is underlined, as on desktop, rather than filled. */
   html.js .site-nav .links > a.active,
-  html.js .site-nav .dd-menu a.active{background:var(--ac);border-color:var(--ac);color:var(--on-ac);}
+  html.js .site-nav .dd-menu a.active{position:relative;color:var(--fg);}
+  html.js .site-nav .links > a.active::after,
+  html.js .site-nav .dd-menu a.active::after{
+    display:block;content:'';position:absolute;left:1.2rem;right:1.2rem;bottom:.5rem;
+    width:auto;height:1.5px;border-radius:0;background:currentColor;transform:none;
+  }
 }
 
 /* =========================================================
