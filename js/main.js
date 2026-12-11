@@ -440,3 +440,221 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 })();
+
+/* Chat. A bar at the bottom of the page that opens into a panel where
+   visitors can ask about the work.
+
+   Questions go to the chat server (the portfolio-chat Cloudflare Worker),
+   which asks Claude and streams the answer back as it's written. A local
+   copy of the site uses the server running on this Mac (npm run dev in
+   portfolio-chat/chat). The live site only shows the chat once LIVE_URL is
+   filled in, so pushing this file before the server is deployed shows no
+   chat at all. */
+(function () {
+  var isLocal = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  var LIVE_URL = 'https://portfolio-chat.liamjonese.workers.dev/chat'; // the deployed chat server; '' hides the chat on the live site
+  var CHAT_URL = isLocal ? 'http://' + (location.hostname || 'localhost') + ':8787/chat' : LIVE_URL;
+  if (!CHAT_URL) return;
+
+  var NOTE = 'AI answers can be wrong. Questions are sent to an outside AI service.';
+  var GREETING = 'Hi, I\'m an AI assistant that knows Liam\'s work. Ask about projects, experience or freelancing.';
+  var ROLES = 'What roles is Liam looking for?';
+  var PROJECT = 'Tell me about a recent project';
+  var WRONG = 'What\'s something that didn\'t work?';
+  var UNREACHABLE = 'Sorry, the chat can\'t be reached right now. You can reach Liam from the [Contact page](/contact/).';
+
+  // Sends the conversation and calls onText with the answer so far as it
+  // streams in. Resolves with the whole answer. Rejects with a message for
+  // the visitor: the server's own (a daily limit, say) or UNREACHABLE.
+  function reply(messages, onText) {
+    function fail(message) {
+      var e = new Error(message);
+      e.visitor = message;
+      throw e;
+    }
+    return fetch(CHAT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: messages.slice(-7) })
+    }).then(function (res) {
+      if (!res.ok) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          fail(typeof data.error === 'string' ? data.error : UNREACHABLE);
+        });
+      }
+      var reader = res.body.getReader(), decoder = new TextDecoder(), text = '';
+      return (function read() {
+        return reader.read().then(function (chunk) {
+          if (chunk.done) return text + decoder.decode();
+          text += decoder.decode(chunk.value, { stream: true });
+          onText(text);
+          return read();
+        });
+      })();
+    }, function () { fail(UNREACHABLE); });
+  }
+
+  var KEY = 'lm-chat';
+  var history = [], open = false, busy = false;
+
+  var root = document.createElement('section');
+  root.className = 'chat';
+  root.setAttribute('aria-label', 'Chat');
+  root.innerHTML =
+    '<div class="chat-panel" id="chat-panel" role="dialog" aria-labelledby="chat-title" hidden>' +
+      '<div class="chat-head"><h2 id="chat-title">Ask about Liam</h2>' +
+        '<button type="button" class="chat-close" aria-label="Close chat"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>' +
+      '<div class="chat-log" role="log" tabindex="0" aria-label="Conversation"></div>' +
+      '<form class="chat-form"><textarea rows="1" maxlength="500" placeholder="Ask a question" aria-label="Your question"></textarea>' +
+        '<button type="submit" class="chat-send" disabled>Send</button></form>' +
+      '<div class="chat-foot"><p class="chat-note"></p><span class="chat-count" aria-hidden="true">0/500</span></div>' +
+    '</div>' +
+    '<div class="chat-bar">' +
+      '<button type="button" class="chat-open" aria-expanded="false" aria-controls="chat-panel">Ask about my work</button>' +
+      '<button type="button" class="chat-chip">Roles</button>' +
+      '<button type="button" class="chat-chip">Projects</button>' +
+    '</div>';
+
+  var $ = function (s) { return root.querySelector(s); };
+  var panel = $('.chat-panel'), bar = $('.chat-bar'), opener = $('.chat-open'), log = $('.chat-log');
+  var form = $('.chat-form'), input = $('textarea'), send = $('.chat-send');
+  $('.chat-note').textContent = NOTE;
+
+  // Text is only ever added as text. The one bit of formatting is a link,
+  // and only paths on this site become links: [label](/path), or a bare
+  // page path like /contact/ that the AI forgot to label. Stray **bold**
+  // markers are dropped rather than shown.
+  function fill(el, text) {
+    text = text.replace(/\*\*(\S(?:[^*]*\S)?)\*\*/g, '$1');
+    var re = /\[([^\]]+)\]\((\/(?!\/)[^)\s\\]*)\)|(\/(?:contact|about|freelance|websites|sound|work\/[a-z0-9-]+)\/)(?![\w\/])/g, last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m[3] && m.index > 0 && !/[\s(]/.test(text.charAt(m.index - 1))) continue;
+      el.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var a = document.createElement('a');
+      a.href = m[2] || m[3];
+      a.textContent = m[1] || m[3];
+      el.appendChild(a);
+      last = re.lastIndex;
+    }
+    el.appendChild(document.createTextNode(text.slice(last)));
+  }
+  function add(role, text) {
+    var p = document.createElement('p');
+    p.className = 'chat-msg ' + role;
+    if (role === 'user') p.textContent = text; else fill(p, text);
+    log.appendChild(p);
+    log.scrollTop = log.scrollHeight;
+    return p;
+  }
+  function save() {
+    try { sessionStorage.setItem(KEY, JSON.stringify({ open: open, history: history.slice(-20) })); } catch (e) {}
+  }
+  function set(next) {
+    open = next;
+    panel.hidden = !open;
+    bar.hidden = open;
+    opener.setAttribute('aria-expanded', String(open));
+    if (open) log.scrollTop = log.scrollHeight;
+    save();
+  }
+  function close() { set(false); opener.focus({ preventScroll: true }); }
+  var count = $('.chat-count');
+  function size() {
+    count.textContent = input.value.length + '/500';
+    count.classList.toggle('full', input.value.length >= 450);
+    input.style.height = 'auto';
+    input.style.height = Math.min(input.scrollHeight, 120) + 'px';
+    send.disabled = busy || !input.value.trim();
+  }
+  function ask(text) {
+    if (busy || !text) return;
+    var s = $('.chat-suggs');
+    if (s) s.remove();
+    busy = true;
+    size();
+    add('user', text);
+    history.push({ role: 'user', content: text });
+    save();
+    var wait = add('wait', 'Looking through Liam\'s work…');
+    var bubble = null, sofar = '';
+    // Redraws the answer as it grows. aria-busy asks screen readers to wait
+    // for the finished answer instead of reading out every few words.
+    function show(t) {
+      var atEnd = log.scrollHeight - log.scrollTop - log.clientHeight < 40;
+      if (!bubble) {
+        wait.remove();
+        bubble = add('bot', '');
+        bubble.setAttribute('aria-busy', 'true');
+      }
+      bubble.textContent = '';
+      fill(bubble, t);
+      if (atEnd) log.scrollTop = log.scrollHeight;
+    }
+    reply(history, function (t) { sofar = t; show(t); }).then(function (answer) {
+      show(answer);
+      history.push({ role: 'assistant', content: answer });
+    }, function (err) {
+      var note = (err && err.visitor) || UNREACHABLE;
+      if (sofar) {
+        show(sofar + '\n\n' + note);
+        history.push({ role: 'assistant', content: sofar });
+      } else {
+        show(note);
+        history.pop(); // the question got no answer, so it isn't sent again
+      }
+    }).then(function () {
+      bubble.removeAttribute('aria-busy');
+      busy = false;
+      size();
+      save();
+    });
+  }
+
+  opener.addEventListener('click', function () { set(true); input.focus({ preventScroll: true }); });
+  root.querySelectorAll('.chat-chip').forEach(function (chip, i) {
+    chip.addEventListener('click', function () { set(true); log.focus({ preventScroll: true }); ask(i ? PROJECT : ROLES); });
+  });
+  $('.chat-close').addEventListener('click', close);
+  root.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && open) { e.stopPropagation(); close(); }
+  });
+  input.addEventListener('input', size);
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); }
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var text = input.value.trim();
+    if (busy || !text) return;
+    input.value = '';
+    ask(text);
+  });
+  // On a phone the panel covers most of the page, so following a link
+  // folds it away to show where the link went.
+  log.addEventListener('click', function (e) {
+    if (e.target.closest('a') && window.matchMedia('(max-width:560px)').matches) set(false);
+  });
+
+  var saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {}
+  add('bot', GREETING);
+  if (saved && Array.isArray(saved.history) && saved.history.length) {
+    history = saved.history;
+    history.forEach(function (m) { add(m.role === 'user' ? 'user' : 'bot', String(m.content)); });
+  } else {
+    var suggs = document.createElement('div');
+    suggs.className = 'chat-suggs';
+    [ROLES, PROJECT, WRONG].forEach(function (q) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chat-sugg';
+      b.textContent = q;
+      b.addEventListener('click', function () { log.focus({ preventScroll: true }); ask(q); });
+      suggs.appendChild(b);
+    });
+    log.appendChild(suggs);
+  }
+  document.body.appendChild(root);
+  document.documentElement.classList.add('has-chat');
+  if (saved && saved.open) set(true);
+})();
