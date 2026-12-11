@@ -456,7 +456,7 @@ document.addEventListener('DOMContentLoaded', () => {
   var CHAT_URL = isLocal ? 'http://' + (location.hostname || 'localhost') + ':8787/chat' : LIVE_URL;
   if (!CHAT_URL) return;
 
-  var NOTE = 'AI answers can be wrong. Questions are sent to an outside AI service.';
+  var NOTE = 'AI answers can be wrong. Chats may be saved and go to an outside AI service.';
   var GREETING = 'Hi, I\'m an AI assistant that knows Liam\'s work. Ask about projects, experience or freelancing.';
   var ROLES = 'What roles is Liam looking for?';
   var PROJECT = 'Tell me about a recent project';
@@ -475,7 +475,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return fetch(CHAT_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages: messages.slice(-7) })
+      body: JSON.stringify({ messages: messages.slice(-7), sessionId: session })
     }).then(function (res) {
       if (!res.ok) {
         return res.json().catch(function () { return {}; }).then(function (data) {
@@ -494,8 +494,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }, function () { fail(UNREACHABLE); });
   }
 
+  // The conversation, kept for this browser tab. `session` is a random id
+  // that lets the chat log group one visitor's questions together. It says
+  // nothing about who they are, and a new tab starts a new one.
   var KEY = 'lm-chat';
-  var history = [], open = false, busy = false;
+  var history = [], open = false, busy = false, session = newSession();
+  function newSession() {
+    try { return crypto.randomUUID(); } catch (e) {}
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+  }
 
   var root = document.createElement('section');
   root.className = 'chat';
@@ -547,7 +554,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return p;
   }
   function save() {
-    try { sessionStorage.setItem(KEY, JSON.stringify({ open: open, history: history.slice(-20) })); } catch (e) {}
+    try { sessionStorage.setItem(KEY, JSON.stringify({ open: open, history: history.slice(-20), session: session })); } catch (e) {}
   }
   function set(next) {
     open = next;
@@ -637,6 +644,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   var saved = null;
   try { saved = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {}
+  if (saved && typeof saved.session === 'string') session = saved.session;
   add('bot', GREETING);
   if (saved && Array.isArray(saved.history) && saved.history.length) {
     history = saved.history;
