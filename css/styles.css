@@ -12,7 +12,8 @@
      and sit on the page with a hairline rim and a soft, ink-tinted
      shadow so a white screen still reads as an object on paper.
 
-   TYPE: IBM Plex Sans for everything people read; IBM Plex Mono only
+   TYPE: Newsreader (400) for h1-h3 and pull quotes, Hanken Grotesk for
+  everything else people read; IBM Plex Mono only
    for small data - labels, captions, numbers. Sentence case throughout.
 
    RADIUS SYSTEM (kept deliberately tight):
@@ -82,7 +83,8 @@
   --good:var(--green-500);
   --warn:var(--amber-500);
 
-  --display:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
+  --display:'Hanken Grotesk',Arial,sans-serif;
+  --serif:'Newsreader','Times New Roman',serif;
   --ui:var(--display);
   --mono:'IBM Plex Mono','SF Mono',Consolas,monospace;
   --body:var(--display);
@@ -629,6 +631,8 @@ html.js .rw.in .w{opacity:1;transform:none;}
 .btn.primary:hover{background:#142a47;}
 .btn.ghost{border-color:var(--edge-2);color:var(--fg-soft);}
 .btn.ghost:hover{border-color:var(--fg-soft);color:var(--fg);}
+.btn.ink{background:var(--fg);border-color:var(--fg);color:var(--bg);font-weight:500;}
+.btn.ink:hover{background:#000;border-color:#000;}
 .btn:active{transform:translateY(1px);}
 /* The enquiry form's submit is a real <button>, which brings its own
    line-height and cursor. This puts it back in line with the links. */
@@ -2005,7 +2009,7 @@ html,body{background:var(--bg);color:var(--fg);}
 .chat button{font:inherit;color:inherit;cursor:pointer;}
 .chat-bar,.chat-panel{
   pointer-events:auto;
-  background:rgba(245,244,240,.96);
+  background:rgba(234,234,233,.97);
   backdrop-filter:blur(14px) saturate(150%);
   -webkit-backdrop-filter:blur(14px) saturate(150%);
   border:1px solid var(--edge-2);border-radius:var(--r-card);
@@ -2018,11 +2022,12 @@ html,body{background:var(--bg);color:var(--fg);}
 }
 .chat .chat-open{color:var(--fg-soft);}
 .chat-chip,.chat-sugg{
-  background:none;border:1px solid var(--edge-2);border-radius:var(--r-card);
+  background:var(--bg);border:1px solid var(--edge-2);border-radius:var(--r-card);
   transition:background-color .18s ease,border-color .18s ease;
 }
 .chat-chip{min-height:36px;padding:0 .8rem;font-size:.86rem !important;white-space:nowrap;}
-.chat-chip:hover,.chat-sugg:hover,.chat-close:hover{background:var(--bg-2);}
+.chat-chip:hover,.chat-sugg:hover{background:var(--bg-2);}
+.chat-close:hover{background:rgba(22,22,20,.07);}
 
 .chat-panel{
   display:flex;flex-direction:column;overflow:hidden;
@@ -2057,7 +2062,7 @@ html,body{background:var(--bg);color:var(--fg);}
 .chat-form{
   display:flex;align-items:flex-end;gap:.5rem;
   margin:0 .7rem;padding:.3rem;
-  background:var(--paper);border:1px solid var(--edge-2);border-radius:var(--r-card);
+  background:var(--bg);border:1px solid var(--edge-2);border-radius:var(--r-card);
 }
 .chat-form:focus-within{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac);}
 /* 16px, because iOS zooms the page when a smaller field is focused. */
@@ -2083,3 +2088,132 @@ html.has-chat .toast{bottom:calc(5.5rem + env(safe-area-inset-bottom,0px));}
 @media (max-width:560px){
   .chat-chip{display:none;}
 }
+
+
+/* =========================================================
+   REFRESH (design-refresh branch)
+   ========================================================= */
+
+/* Headings are set in Newsreader at its regular weight. Older rules
+   further up give individual headings 500 or 600, which a serif doesn't
+   need, so this wins outright. Pull quotes are display type too, so
+   they join the headings. */
+h1,h2,h3,.statement{
+  font-family:var(--serif) !important;
+  font-weight:400 !important;
+  letter-spacing:-0.01em !important;
+}
+.hero h1{line-height:1.02;font-size:clamp(2.3rem,4vw,3.9rem);max-width:none;}
+
+/* ---------- HOMEPAGE: THE FIRST SCREEN ----------
+   Reviewers decide in seconds, often on a phone. The claim is the
+   headline, one line under it says who and what, then two actions. */
+.hero.home{min-height:min(80vh,760px);align-items:center;}
+.hero.home h1{font-size:clamp(2.5rem,6.2vw,5.6rem);line-height:1;max-width:17ch;letter-spacing:-0.022em !important;}
+.hero-foot .cta-row{margin-top:clamp(1.6rem,3vw,2.2rem);}
+.hero.home .lede{
+  font-size:clamp(1.05rem,1.6vw,1.22rem);line-height:1.55;color:var(--fg-soft);
+  max-width:52ch;margin-top:clamp(1.3rem,2.6vw,1.8rem);
+}
+
+/* ---------- THE WORK: EACH PROJECT ON ITS OWN STAGE ----------
+   The page used to be one even sheet of paper, and that is most of why
+   it read as plain. Each case study now sets its product on a stage in
+   a colour of its own, the way a product launch would show it, with the
+   crate's rails running faintly through it. The colours are identity,
+   not actions, so none of them is blue and none of them is ever a link.
+   Cards alternate sides on wide screens so three of them don't read as
+   one repeated row. */
+.case-card.staged{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);background:var(--bg);}
+.work-grid > .staged:nth-child(even){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
+.work-grid > .staged:nth-child(even) .pad{order:2;}
+.work-grid > .staged:nth-child(1){--stage:#3c5560;}
+.work-grid > .staged:nth-child(2){--stage:#a65a3a;}
+.work-grid > .staged:nth-child(3){--stage:#56704a;}
+.case-card.staged .shot{
+  padding:clamp(1.6rem,4vw,3rem);
+  background:
+    repeating-linear-gradient(to right,rgba(255,255,255,.07) 0 1px,transparent 1px 64px),
+    repeating-linear-gradient(to bottom,rgba(255,255,255,.07) 0 1px,transparent 1px 64px),
+    var(--stage);
+}
+.case-card.staged .shot .mock{
+  border-radius:var(--r-card);transform:none;
+  box-shadow:0 2px 4px rgba(0,0,0,.12),0 30px 60px -24px rgba(0,0,0,.5);
+  transition:transform .6s var(--ease-out);
+}
+.case-card.staged:hover .shot .mock{transform:translateY(-4px);}
+.case-card.staged .kicker{display:inline-block;margin-bottom:.9rem;}
+.case-card.staged .metric .n{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3.2vw,2.5rem);letter-spacing:-0.015em;}
+@media (max-width:900px){
+  .case-card.staged,.work-grid > .staged:nth-child(even){grid-template-columns:1fr;}
+  .case-card.staged .shot,.work-grid > .staged:nth-child(even) .shot{order:-1;}
+  .work-grid > .staged:nth-child(even) .pad{order:0;}
+}
+@media (max-width:520px){.case-card.staged .shot{padding:1.1rem;}}
+
+/* ---------- WHERE I'VE WORKED ----------
+   A plain timeline: years on the left in mono, the company and title
+   beside them, one line on what the job was. Rows, not cards. */
+.timeline{list-style:none;padding:0;margin:0;border-bottom:1px solid var(--edge-2);}
+.timeline li{
+  display:grid;grid-template-columns:9rem minmax(0,14rem) minmax(0,1fr);gap:.3rem clamp(1.5rem,4vw,3rem);
+  padding:clamp(1.1rem,2.4vw,1.5rem) 0;border-top:1px solid var(--edge-2);align-items:baseline;
+}
+.timeline .when{font-family:var(--mono);font-size:.76rem;color:var(--fg-faint);grid-row:span 2;}
+.timeline h3{font-size:clamp(1.3rem,2.2vw,1.6rem);line-height:1.15;}
+.timeline .role{grid-column:2;margin:0;font-size:.92rem;color:var(--fg-faint);}
+.timeline p:not(.role){grid-column:3;grid-row:1 / span 2;color:var(--fg-soft);font-size:1rem;line-height:1.6;max-width:52ch;}
+@media (max-width:760px){
+  .timeline li{grid-template-columns:1fr;}
+  .timeline .when,.timeline .role,.timeline p:not(.role){grid-column:1;grid-row:auto;}
+  .timeline p:not(.role){margin-top:.4rem;}
+}
+
+/* ---------- OFF THE CLOCK ----------
+   The one dark band on the page: the lights go down for the part about
+   the records. A real photo and a real set, which no template has. */
+.offclock{
+  --bg:#151513;--fg:#f1efe9;--fg-soft:rgba(241,239,233,.74);--fg-faint:rgba(241,239,233,.54);
+  --edge:rgba(241,239,233,.14);--ac:#b9cbe6;--ac-line:rgba(185,203,230,.4);
+  background:var(--bg);color:var(--fg);border-bottom:0;
+}
+.offclock .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(2rem,6vw,5rem);align-items:center;}
+.offclock h2{font-size:clamp(1.8rem,4vw,2.9rem);line-height:1.08;max-width:16ch;}
+.offclock p{color:var(--fg-soft);font-size:1.05rem;line-height:1.6;max-width:50ch;margin-top:1.1rem;}
+.offclock .see-more{margin-top:1.6rem;}
+.sleeve{position:relative;max-width:380px;justify-self:center;width:100%;margin:0;}
+.sleeve img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 30%;border-radius:2px;filter:grayscale(1) contrast(1.05);}
+@media (max-width:760px){
+  .offclock .wrap{grid-template-columns:1fr;}
+  .sleeve{justify-self:start;max-width:300px;}
+}
+
+@media (max-width:620px){
+  .case-card.staged .mock > .mock-main,
+  .case-card.staged .mock > .mock-config{min-width:0;}
+}
+
+/* ---------- CASE STUDY OPENERS TAKE THEIR PROJECT'S COLOUR ----------
+   The stage colour from the homepage card carries into the case study,
+   so clicking through feels like walking into the same room. Tokens are
+   re-pointed for the light-on-colour text, as the off-the-clock band
+   does for dark. */
+.study-hero.staged-hero{
+  --fg:#fbfaf6;--fg-soft:rgba(251,250,246,.84);--fg-faint:rgba(251,250,246,.8);--edge:rgba(251,250,246,.2);
+  color:var(--fg);border-bottom:0;background:var(--stage);
+}
+/* The homepage's pointer-lit crate, in white on the project colour.
+   Same 64px cell as the homepage card's stage, and unmasked, since the
+   colour field has no paper edge to fade into. */
+.staged-hero .hero-crate{
+  --cell:64px;--rail:rgba(255,255,255,.08);
+  -webkit-mask-image:none;mask-image:none;
+}
+.staged-hero .hero-crate .cube{
+  background:rgba(255,255,255,.07);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.32);
+}
+.staged-hero .eyebrow{color:var(--fg-faint);}
+.staged-hero .metric .n{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4vw,3rem);letter-spacing:-0.015em;color:var(--fg);}
+.staged-hero .metric .l{color:var(--fg-faint);}
