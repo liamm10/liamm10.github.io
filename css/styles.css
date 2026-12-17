@@ -2127,9 +2127,9 @@ h1,h2,h3,.statement{
 .case-card.staged{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);background:var(--bg);}
 .work-grid > .staged:nth-child(even){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
 .work-grid > .staged:nth-child(even) .pad{order:2;}
-.work-grid > .staged:nth-child(1){--stage:#3c5560;}
-.work-grid > .staged:nth-child(2){--stage:#a65a3a;}
-.work-grid > .staged:nth-child(3){--stage:#56704a;}
+.work-grid > .staged:nth-child(1){--stage:#56704a;}
+.work-grid > .staged:nth-child(2){--stage:#3c5560;}
+.work-grid > .staged:nth-child(3){--stage:#a65a3a;}
 .case-card.staged .shot{
   padding:clamp(1.6rem,4vw,3rem);
   background:
