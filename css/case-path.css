@@ -1,0 +1,288 @@
+/* =========================================================
+   CASE STUDY JOURNEY
+   Seven phases on one road. Each phase is a heading and one platform
+   holding its evidence; js/case-path.js draws the road and the platform
+   slabs underneath. Compositions:
+     .ph--r       heading left, platform right
+     .ph--l       platform left, heading right
+     .ph--wide-r  heading right, full-width platform below
+     .ph--wide-l  heading left, full-width platform below
+     .ph--fork    heading top left; below it the dead end, with no platform
+   Road and frame values come from the Figma sketch "Relay · Geometric
+   case study". One spacing scale: 0.5 / 1 / 1.5 / 2 / 3.5rem inside a
+   phase, --gap between phases.
+   ========================================================= */
+
+.route{
+  --W:92px;            /* road width */
+  --d:14px;            /* slab depth */
+  --gap:21rem;         /* open ground between phases, where the road turns */
+  --cg:24px;           /* column gap */
+  --lane:0px;
+  --ink-2:#505050;
+  --ink-3:#4b4b44;
+  --frame:#ecebe6;
+  --frame-line:#c7c5be;
+  --tile:#f9f9f7;
+  --hair:#d3d3d0;
+  position:relative;isolation:isolate;
+  max-width:var(--max);margin:0 auto;
+  padding:17rem var(--gutter) 13rem;
+}
+.j-road{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;z-index:-1;pointer-events:none;}
+.j-road rect{transition:opacity .5s var(--ease-out);}
+.j-road .j-off{opacity:0;}
+.j-bar{transition:opacity .35s var(--ease-out),transform .45s var(--ease-out);}
+.j-bar.j-off{transform:translateY(-10px);}
+
+/* ---------- a phase ---------- */
+.ph{
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+  column-gap:var(--cg);row-gap:3.5rem;align-items:start;
+  padding-bottom:var(--gap);
+}
+.ph:last-of-type{padding-bottom:0;}
+.ph--r .ph-head{grid-column:1 / span 5;}
+.ph--r .ph-plat{grid-column:7 / -1;}
+.ph--l .ph-head{grid-column:8 / -1;grid-row:1;}
+.ph--l .ph-plat{grid-column:1 / span 6;grid-row:1;}
+.ph--wide-r .ph-head{grid-column:6 / -1;}
+.ph--wide-r .ph-plat{grid-column:1 / -1;}
+.ph--wide-l .ph-head{grid-column:1 / span 6;}
+.ph--wide-l .ph-plat{grid-column:1 / -1;}
+.ph--fork .ph-head{grid-column:1 / span 6;}
+.ph--fork{row-gap:3rem;}
+
+/* ---------- heading ---------- */
+.ph-label,.ph-k{
+  font-family:var(--mono);font-size:.8125rem;font-weight:500;line-height:1.3;
+  letter-spacing:.01em;text-transform:uppercase;color:var(--ink-2);margin:0;
+}
+.ph-label{margin-bottom:1rem;}
+.route .ph-h{
+  font-size:clamp(2.1rem,3.2vw,3rem);line-height:1.1;
+  letter-spacing:-0.015em !important;color:var(--fg);margin:0;text-wrap:balance;
+}
+.route .ph--major .ph-h{font-size:clamp(2.3rem,3.7vw,3.4rem);}
+.ph-lede{
+  font-size:clamp(1.0625rem,1.25vw,1.1875rem);line-height:1.5;
+  color:var(--fg-soft);margin:1.25rem 0 0;max-width:40ch;
+}
+
+/* "Full story": one quiet control per phase, word for word inside. */
+.ph-more{margin-top:1.5rem;}
+.ph-more summary{
+  list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.5rem;min-height:44px;
+  font-size:.9375rem;font-weight:500;color:var(--fg);
+  text-decoration:underline;text-decoration-color:var(--frame-line);
+  text-decoration-thickness:1px;text-underline-offset:5px;
+}
+.ph-more summary::-webkit-details-marker{display:none;}
+.ph-more summary::after{content:"+";font-weight:400;}
+.ph-more[open] summary::after{content:"−";}
+.ph-more summary:hover{text-decoration-color:currentColor;}
+.ph-more summary:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:2px;}
+.ph-more-body{margin-top:.5rem;max-width:62ch;}
+.ph-more-body p,.ph-more-list li{font-size:1.0625rem;line-height:1.68;color:var(--fg-soft);}
+.ph-more-body p{margin:0 0 1rem;}
+.ph-more-list{margin:0 0 1rem;padding-left:1.25rem;}
+.ph-more-list li{margin:0 0 .5rem;}
+.ph-more-body strong{color:var(--fg);font-weight:600;}
+.route .ph-more-body blockquote{
+  margin:1.5rem 0;padding:0 0 0 1.25rem;background:none;border:0;border-left:2px solid var(--frame-line);border-radius:0;
+  font-family:var(--serif);font-style:normal;font-size:1.3rem;line-height:1.35;color:var(--fg);
+}
+.route .ph-more-body blockquote cite{margin-top:.6rem;color:var(--ink-2);font-size:.72rem;}
+
+/* ---------- the platform ----------
+   Drawn as a slab by the road script; framed in CSS only when that
+   script is not running. */
+.ph-plat{
+  position:relative;margin:0;min-width:0;
+  padding:clamp(1.25rem,2.6vw,2.25rem);
+  background:var(--frame);border:1px solid var(--frame-line);
+}
+.route.has-road .ph-plat{background:none;border-color:transparent;}
+.ph-plat .mock{margin:0;}
+.route h3{margin:0;}
+
+/* 01: the price book */
+.ph--r .mock-main{padding:1.4rem 1.5rem;}
+.ph-plat .mock-main .mock-title{font-size:1.05rem;}
+.ph-plat .mock-table{font-size:.9rem;}
+.ph-plat .mock-table th{white-space:nowrap;}
+
+/* 02: the two groups, as one split surface */
+.ph-plat:has(> .ph-split){padding:0;}
+.ph-split{display:grid;grid-template-columns:1fr 1fr;}
+.ph-cell{padding:clamp(1.5rem,2.6vw,2.25rem);}
+.ph-cell + .ph-cell{border-left:1px solid var(--frame-line);}
+.ph-cell h3,.ph-rows h3{font-size:1.6rem;line-height:1.15;color:var(--fg);margin:.75rem 0 .5rem;}
+.ph-cell p:last-child,.ph-rows p:last-child{font-size:.9375rem;line-height:1.5;color:var(--ink-2);margin:0;}
+.ph-cell:not(.is-pick){color:var(--ink-2);}
+.ph-cell:not(.is-pick) h3{color:rgba(22,22,20,.55);}
+.is-pick{background:var(--tile);box-shadow:inset 0 0 0 1px var(--ac);}
+.is-pick > .ph-k,.is-pick .ph-k{color:var(--ac);}
+
+/* 03: the brief, and the part Phase 1 kept */
+.ph-plat:has(> .ph-scope){padding:0;}
+.ph-scope{
+  list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+}
+.ph-scope li{
+  display:flex;flex-direction:column;justify-content:flex-end;gap:.5rem;min-height:8.5rem;
+  padding:1.5rem clamp(1.25rem,2.2vw,2rem) 1.6rem;
+  font-family:var(--serif);font-size:clamp(1.25rem,1.8vw,1.65rem);line-height:1.1;color:rgba(22,22,20,.42);
+}
+.ph-scope li + li{border-left:1px solid var(--frame-line);}
+.ph-scope li.is-pick{color:var(--fg);}
+.ph-cap{font-size:.9375rem;line-height:1.5;color:var(--ink-3);margin:0;}
+.ph-scope + .ph-cap{padding:1.1rem clamp(1.25rem,2.6vw,2.25rem) 1.25rem;border-top:1px solid var(--frame-line);}
+
+/* 04: the dead end. The branch runs along the top of this block and
+   turns down its leading edge to a barrier; the words sit in the bend. */
+.ph-dead{
+  grid-column:1 / span 7;
+  padding:calc(var(--W) + 2.25rem) 0 0 calc(var(--W) + 2.25rem);
+}
+.ph-dead .ph-k{margin-bottom:1.25rem;}
+.ph-dead-p{font-size:1.0625rem;line-height:1.6;color:var(--fg-soft);margin:1.25rem 0 0;max-width:46ch;}
+.ph-dead-p + .ph-dead-p{margin-top:.75rem;}
+
+/* The sync illustration */
+.sync{margin:0;max-width:30rem;}
+.sync-pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;}
+.sync-cell{
+  display:flex;flex-direction:column;gap:.35rem;padding:.9rem 1rem;
+  border:1px solid var(--frame-line);background:var(--tile);
+  transition:border-color .3s var(--ease-out),background-color .3s var(--ease-out);
+}
+.sync-src{font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.01em;color:var(--ink-2);}
+.sync-val{font-family:var(--serif);font-size:1.6rem;line-height:1.1;color:var(--fg);font-variant-numeric:tabular-nums;}
+.sync-val s{color:rgba(22,22,20,.42);text-decoration-thickness:1px;margin-right:.35rem;}
+.sync-ar{display:flex;align-items:center;padding:0 .75rem;color:var(--ink-2);}
+.sync-cell.is-edit{border-color:var(--fg);}
+.sync-cell.is-lost{border-color:#9a3b1f;background:#fbf3ef;}
+.sync-foot{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-top:.85rem;}
+.sync-out{font-size:.9375rem;line-height:1.5;color:var(--fg);margin:0;min-height:3em;max-width:34ch;}
+.sync-btn{
+  flex:none;min-height:44px;padding:0 1rem;cursor:pointer;
+  font:500 .875rem/1 var(--ui);color:var(--fg);background:transparent;
+  border:1px solid var(--fg);border-radius:0;
+  transition:background-color .2s var(--ease-out),color .2s var(--ease-out);
+}
+.sync-btn:hover{background:var(--fg);color:var(--bg);}
+.sync-btn:focus-visible{outline:2px solid var(--ac);outline-offset:3px;}
+.sync-btn:disabled{opacity:.5;cursor:default;background:transparent;color:var(--fg);}
+.sync-note{font-family:var(--mono);font-size:.6875rem;text-transform:uppercase;letter-spacing:.02em;color:var(--ink-2);margin-top:.5rem;}
+
+/* 05: the product, as large as the column allows, and how prices reach it */
+.ph-flow{display:flex;align-items:center;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;margin-top:clamp(1.25rem,2.6vw,2.25rem);}
+.ph-flow .flow{margin:0;}
+.ph-flow .node em{font-style:normal;font-family:var(--mono);font-size:.6875rem;text-transform:uppercase;color:var(--ink-2);margin-left:.35rem;}
+.ph-flow p{font-size:.9375rem;line-height:1.5;color:var(--ink-3);margin:0;max-width:44ch;}
+.ph--wide-l .mock-app{min-height:420px;font-size:.84rem;grid-template-columns:200px minmax(0,1fr);}
+.ph--wide-l .mock-main{padding:1.6rem 2rem;}
+.ph--wide-l .mock-main .mock-title{font-size:1.2rem;}
+
+/* 06: three safeguards, as rows on one surface */
+.ph-rows{list-style:none;margin:0;padding:0;}
+.ph-rows li{
+  display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:1rem;align-items:baseline;
+  padding:1.4rem 0;border-top:1px solid var(--frame-line);
+}
+.ph-rows li:first-child{border-top:0;padding-top:.25rem;}
+.ph-rows li:last-child{padding-bottom:.25rem;}
+.ph-rows h3{margin-top:0;}
+
+/* 07: the results */
+.ph--end .ph-plat{grid-column:6 / -1;}
+.ph-metrics{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+.ph-metrics li{padding:.5rem 1.5rem 0;}
+.ph-metrics li:first-child{padding-left:0;}
+.ph-metrics li + li{border-left:1px solid var(--frame-line);}
+.ph-n{
+  display:block;font-family:var(--serif);font-weight:400;
+  font-size:clamp(2.4rem,3.6vw,3.4rem);line-height:1;letter-spacing:-0.02em;color:var(--fg);white-space:nowrap;
+}
+.route .ph-metrics h3{
+  font-family:var(--display) !important;font-weight:600 !important;letter-spacing:0 !important;
+  font-size:1rem;line-height:1.35;color:var(--fg);margin:1rem 0 .4rem;
+}
+.ph-metrics p{font-size:.9375rem;line-height:1.5;color:var(--ink-2);margin:0;}
+
+/* ---------- choreography ----------
+   Only while the road script runs with motion allowed. A heading rises
+   into place as the road approaches; a platform's surface appears when
+   the road reaches it, then its contents settle onto it. */
+.route.is-live .ph-head > *,.route.is-live .ph-dead > *{
+  opacity:0;transform:translateY(12px);
+  transition:opacity .55s var(--ease-out),transform .55s var(--ease-out);
+}
+.route.is-live .ph-head.is-in > *,.route.is-live .ph-dead.is-in > *{opacity:1;transform:none;}
+.route.is-live .ph-dead.is-in > :nth-child(2){transition-delay:.1s;}
+.route.is-live .ph-dead.is-in > :nth-child(3){transition-delay:.2s;}
+.route.is-live .ph-dead.is-in > :nth-child(4){transition-delay:.3s;}
+.route.is-live .ph-head.is-in > :nth-child(2){transition-delay:.07s;}
+.route.is-live .ph-head.is-in > :nth-child(3){transition-delay:.14s;}
+.route.is-live .ph-head.is-in > :nth-child(4){transition-delay:.21s;}
+.route.is-live .ph-plat{opacity:0;transition:opacity .45s var(--ease-out);}
+.route.is-live .ph-plat > *{transform:translateY(16px);transition:transform .7s var(--ease-out);}
+.route.is-live .ph-plat.is-in{opacity:1;}
+.route.is-live .ph-plat.is-in > *{transform:none;transition-delay:.08s;}
+
+/* ---------- medium screens ---------- */
+@media (max-width:1100px){
+  .route{--W:72px;--d:12px;--gap:18rem;--cg:20px;}
+  .ph--r .ph-head{grid-column:1 / span 5;}
+  .ph--r .ph-plat{grid-column:6 / -1;}
+  .ph--l .ph-plat{grid-column:1 / span 7;}
+  .ph--l .ph-head{grid-column:8 / -1;}
+  .ph--wide-l .mock-app{grid-template-columns:170px minmax(0,1fr);}
+  .ph--fork .ph-head{grid-column:1 / span 7;}
+  .ph-dead{grid-column:1 / span 8;}
+  .ph-scope li{min-height:7rem;padding:1rem;}
+}
+
+/* ---------- phones and small tablets: one column, a lane on the left ---------- */
+@media (max-width:899px){
+  .route{--W:32px;--d:7px;--gap:7.5rem;--lane:calc(var(--W) + 22px);padding-top:8rem;padding-bottom:8rem;}
+  .route .ph-h,.route .ph--major .ph-h{font-size:clamp(1.85rem,5.4vw,2.4rem);}
+  .ph{grid-template-columns:minmax(0,1fr);row-gap:2.5rem;}
+  .ph .ph-head,.ph--l .ph-head,.ph--r .ph-head{grid-column:1;grid-row:auto;padding-left:var(--lane);}
+  .ph .ph-plat,.ph--l .ph-plat,.ph--r .ph-plat{grid-column:1;grid-row:auto;}
+  .ph-split,.ph-metrics{grid-template-columns:1fr;}
+  .ph-cell + .ph-cell{border-left:0;border-top:1px solid var(--frame-line);}
+  .ph-metrics li,.ph-metrics li:first-child{padding:1.25rem 0;}
+  .ph-metrics li + li{border-left:0;border-top:1px solid var(--frame-line);}
+  .ph-scope{grid-template-columns:1fr;}
+  .ph-scope li{min-height:0;flex-direction:row;justify-content:space-between;align-items:baseline;padding:.85rem 1rem;}
+  .ph-scope li + li{border-left:0;border-top:1px solid var(--frame-line);}
+  .ph-scope li.is-pick .ph-k{order:2;}
+  .ph-rows li{grid-template-columns:1fr;gap:.4rem;}
+  .ph-dead{grid-column:1;padding:calc(var(--W) + 1.75rem) calc(var(--W) + 1.25rem) 0 var(--lane);}
+  .ph-flow{flex-direction:column;align-items:flex-start;}
+}
+@media (max-width:600px){
+  .ph-plat .mock-app,.ph--wide-l .mock-app{grid-template-columns:96px minmax(0,1fr);min-width:0;min-height:0;font-size:.74rem;}
+  .ph-plat .mock-side{padding:1rem .6rem;}
+  .ph-plat .mock-main,.ph--wide-l .mock-main{padding:1rem;min-width:0;}
+  .ph-plat .mock-tabs{flex-wrap:nowrap;overflow:hidden;white-space:nowrap;}
+  /* Cropped to the product record itself: the sidebar is navigation only. */
+  .ph--wide-l .mock-app{grid-template-columns:minmax(0,1fr);}
+  .ph--wide-l .mock-side{display:none;}
+  .ph--wide-l .mock-table{font-size:.8rem;}
+  .ph-plat .mock{overflow-x:hidden;}
+  .ph-plat .mock-pill{white-space:normal;}
+  .route{--W:26px;--d:6px;--gap:6.5rem;}
+  .ph-cell{padding:1.1rem;}
+  .sync-val{font-size:1.3rem;}
+  .sync-cell{padding:.75rem;}
+  .sync-ar{padding:0 .4rem;}
+  .sync-foot{flex-direction:column;}
+  .ph-plat .ph-flow{padding:0 0 .25rem;}
+  /* Both rows share one list price, so the price book can lose that column. */
+  #phase-1 .mock-table th:nth-child(2),#phase-1 .mock-table td:nth-child(2){display:none;}
+  #phase-1 .mock-main{padding:1.1rem;}
+}

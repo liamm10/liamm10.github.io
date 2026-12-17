@@ -28,8 +28,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/css/styles.css?v=20261125d">
+<link rel="stylesheet" href="/css/case-path.css?v=20261217n">
 <script>document.documentElement.classList.add('js');</script>
 <script src="/js/main.js?v=20261125" defer></script>
+<script src="/js/case-path.js?v=20261217n" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -167,215 +169,226 @@
   </div>
 </section>
 
-<!-- ============ PROBLEM ============ -->
-<section class="act problem">
-  <div class="wrap col read-wide">
-    <h2 class="act-thesis">Our real competitor was the spreadsheet, and the spreadsheet was winning.</h2>
+<!-- ============ THE JOURNEY ============
+     Seven destinations joined by one road. Each phase is a heading and
+     one platform that holds its evidence; the composition changes with
+     what the phase has to show. js/case-path.js draws the road and the
+     platform slabs underneath, and builds the road as you scroll. -->
+<div class="route" data-journey>
 
-    <p>The v2 pricing library made reps enter every price by hand, even though their price book already lived in a spreadsheet. So they worked around it. Some pasted screenshots of the price book into proposals. Others linked out to a Google Sheet.</p>
-
-    <p>Nobody downstream could tell which price was current. The same product went out at different prices across one sales team, with nothing in Proposify to keep them in line.</p>
-
-    <blockquote>"I discovered two reps were quoting different prices for the same product. There was no way to enforce consistency."<cite>VP Sales, B2B services provider</cite></blockquote>
-  </div>
-
-  <div class="wrap">
-    <figure class="fig reveal">
-      <div class="fig-body">
-        <div class="mock">
-          <div class="mock-main" style="padding:1.2rem 1.3rem;">
-            <div class="mock-title" style="margin-bottom:.2rem;">Price book.xlsx</div>
-            <div class="mock-desc" style="margin-bottom:1rem;">Pasted into a proposal as a screenshot</div>
-            <table class="mock-table">
-              <tr><th>Item</th><th>List</th><th>Rep discount</th><th>Quoted</th></tr>
-              <tr><td><span class="cell-main">Enterprise License</span></td><td>$24,999</td><td>15%</td><td>$21,249</td></tr>
-              <tr><td><span class="cell-main">Enterprise License</span><span class="cell-sub">Same product, different rep</span></td><td>$24,999</td><td>28%</td><td><span class="mock-pill is-warning">$17,999</span></td></tr>
-            </table>
-          </div>
-        </div>
+<!-- 01 ============ CONTEXT ============ -->
+<section class="ph ph--r" id="phase-1" aria-labelledby="phase-1-t">
+  <div class="ph-head">
+    <p class="ph-label">01 / Context &amp; problem</p>
+    <h2 class="ph-h" id="phase-1-t">Our real competitor was the spreadsheet, and the spreadsheet was winning.</h2>
+    <p class="ph-lede">Some reps pasted screenshots of their price book into proposals. Nobody downstream could tell which price was current.</p>
+    <details class="ph-more">
+      <summary>Full story</summary>
+      <div class="ph-more-body">
+        <p>The v2 pricing library made reps enter every price by hand, even though their price book already lived in a spreadsheet. So they worked around it. Some pasted screenshots of the price book into proposals. Others linked out to a Google Sheet.</p>
+        <p>Nobody downstream could tell which price was current. The same product went out at different prices across one sales team, with nothing in Proposify to keep them in line.</p>
+        <blockquote>“I discovered two reps were quoting different prices for the same product. There was no way to enforce consistency.”<cite>VP Sales, B2B services provider</cite></blockquote>
       </div>
-    </figure>
+    </details>
   </div>
-</section>
-
-<!-- ============ SCOPE ============ -->
-<section class="act scope">
-  <div class="wrap col read-wide">
-    <h2 class="act-thesis">Most customers didn't need CPQ. They needed one price list.</h2>
-
-    <p>The original brief was a full CPQ: configuration, pricing, quoting, approvals and guided selling. About fifteen customer interviews, including four with super users at mid-market agencies, showed two different groups behind that brief.</p>
-
-    <p>A minority were large franchises that needed pricing logic set up for their industry. Most were agencies that needed one reliable catalog to quote from. Building franchise logic first would have made most customers wait for features they didn't need.</p>
-
-    <p>The PM and I co-led the CPQ roadmap. I brought the research case for narrowing Phase 1 to a pricing catalog, with the rest of CPQ lined up behind it as development resources came free.</p>
-  </div>
-
-  <div class="wrap">
-    <figure class="fig reveal">
-      <div class="fig-body">
-        <div class="decision">
-          <div class="dp segment">
-            <span class="tag">A minority of customers</span>
-            <h3>Large franchises</h3>
-            <p>Needed industry-specific pricing logic: configuration rules set up for how their industry sells.</p>
-          </div>
-          <div class="dp shipped">
-            <span class="tag">✓ Most customers · Phase 1 focus</span>
-            <h3>Agencies</h3>
-            <p>Needed one reliable price list that every proposal quotes from.</p>
-          </div>
-        </div>
+  <figure class="ph-plat" aria-label="A price book pasted into a proposal as a screenshot: the same Enterprise License quoted at $21,249 by one rep and $17,999 by another">
+    <div class="mock">
+      <div class="mock-main">
+        <div class="mock-title">Price book.xlsx</div>
+        <div class="mock-desc">Pasted into a proposal as a screenshot</div>
+        <table class="mock-table">
+          <tr><th>Item</th><th>List</th><th>Rep discount</th><th>Quoted</th></tr>
+          <tr><td><span class="cell-main">Enterprise License</span></td><td>$24,999</td><td>15%</td><td>$21,249</td></tr>
+          <tr><td><span class="cell-main">Enterprise License</span><span class="cell-sub">Same product, different rep</span></td><td>$24,999</td><td>28%</td><td><span class="mock-pill is-warning">$17,999</span></td></tr>
+        </table>
       </div>
-    </figure>
-  </div>
-</section>
-
-<!-- ============ KEY PRODUCT DECISION ============ -->
-<section class="act decision-act">
-  <div class="wrap col read-wide">
-    <h2 class="act-thesis">We cut a full CPQ brief down to the part nobody trusted: the price.</h2>
-
-    <p>The brief was a full CPQ product: configuration, pricing, quoting, approvals and guided selling. Four sprints of interviews argued against building it that way. Reps weren't losing time to configuration logic; they were losing it to not trusting the price they started from. So Phase 1 narrowed to the Pricing Catalog, with the rest of CPQ to follow on top of it.</p>
-  </div>
-
-  <div class="wrap">
-    <figure class="fig reveal">
-      <div class="fig-body">
-        <div class="mock">
-          <div class="mock-app">
-            <div class="mock-side">
-              <div class="mock-brand">Pricing Library</div>
-              <div class="mock-nav-item on">Products</div>
-              <div class="mock-nav-item">Bundles</div>
-              <div class="mock-nav-item">Approvals</div>
-              <div class="mock-nav-item">Analytics</div>
-            </div>
-            <div class="mock-main">
-              <div class="mock-back"><span class="bk" aria-hidden="true">&#8592;</span><div><div class="mock-title">Enterprise Platform License</div>
-              <div class="mock-desc">SKU: EPL-001</div></div></div>
-              <div class="mock-tabs">
-                <span class="on">Details</span><span>Add-ons</span><span>Dependencies</span><span>Volume Pricing</span><span>Bundles</span><span>Permissions</span>
-              </div>
-              <table class="mock-table">
-                <tr><th>Field</th><th>Value</th></tr>
-                <tr><td>Cost</td><td>$8,000</td></tr>
-                <tr><td>List Price</td><td>$24,999 <span class="mock-pill">Suggested: $11,200 avg.</span></td></tr>
-                <tr><td>Default Quantity</td><td>1</td></tr>
-                <tr><td>Lock Price</td><td>Enabled</td></tr>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
-    </figure>
-  </div>
-</section>
-
-<!-- ============ PRINCIPLES ============ -->
-<section class="act learned">
-  <div class="wrap col read-wide">
-    <h2 class="act-thesis">Four principles the cut committed us to.</h2>
-
-    <ol class="principles">
-      <li><span class="pn">01</span><div><span class="pt">Start from what they already have.</span><span class="pd">Reps' prices already lived in spreadsheets, so the catalog needed a way to bring them in. <em>(Delivered in Phase 2 with CSV import.)</em></span></div></li>
-      <li><span class="pn">02</span><div><span class="pt">One price list, every proposal.</span><span class="pd">The catalog is the source, and every pricing table pulls from it.</span></div></li>
-      <li><span class="pn">03</span><div><span class="pt">No silent automation.</span><span class="pd">A person makes every change to a price, and the change is visible.</span></div></li>
-      <li><span class="pn">04</span><div><span class="pt">Fail safely.</span><span class="pd">Protect the number without blocking the rep from sending.</span></div></li>
-    </ol>
-  </div>
-</section>
-
-<!-- ============ KEY TRADE-OFF ============ -->
-<section class="act tradeoff">
-  <div class="wrap col read-wide">
-    <h2 class="act-thesis">I spent two weeks pushing for two-way sync. Then I recommended we kill it.</h2>
-
-    <p>I started out arguing for live, two-way sync between the catalog and customers' spreadsheets. It looked like the shortest path to one price list.</p>
-
-    <p>A feasibility spike with engineering showed the flaw. When both sides changed the same price, any resolution would silently overwrite one of them. That broke our own no-silent-automation principle, in a product where a wrong number ends up in a signed contract.</p>
-
-    <blockquote>"We want the system to update prices, but only if we know when it happens. Surprises would erode our clients' trust."<cite>Account Director, marketing agency</cite></blockquote>
-
-    <p>So I recommended cutting it. Phase 1 shipped a catalog that people maintain themselves, where every change is a deliberate move and conflicts can't happen. Phase 2 added CSV import, so reps could start from the spreadsheet they already had instead of retyping it.</p>
-  </div>
-
-  <div class="wrap">
-    <figure class="fig reveal">
-      <div class="fig-body">
-        <div class="decision">
-          <div class="dp killed">
-            <span class="tag">✕ Proposed, killed at feasibility</span>
-            <h3>Two-way live sync</h3>
-            <div class="flow">
-              <span class="node sys">Proposify</span>
-              <span class="ar two">⇄</span>
-              <span class="node">Customer sheet</span>
-            </div>
-            <span class="clash">Both edit $24,999 → whose number wins? Any answer overwrites someone silently.</span>
-            <p style="margin-top:1rem;">Impressive on a roadmap, unresolvable in the one case that matters: a price on a contract.</p>
-          </div>
-          <div class="dp shipped">
-            <span class="tag">✓ Shipped</span>
-            <h3>Catalog (Phase 1) + CSV import (Phase 2)</h3>
-            <div class="flow">
-              <span class="node">Spreadsheet</span>
-              <span class="ar">→</span>
-              <span class="node" style="border-style:dashed;">CSV import</span>
-              <span class="ar">→</span>
-              <span class="node sys">Pricing Catalog</span>
-            </div>
-            <div class="flow" style="margin-top:.2rem;">
-              <span class="node sys">Pricing Catalog</span>
-              <span class="ar">⇄</span>
-              <span class="node">Proposal</span>
-            </div>
-            <div class="flow" style="margin-top:.2rem;">
-              <span class="node" style="border-style:dashed;">Insert from Catalog · Save to Catalog</span>
-            </div>
-            <p style="margin-top:1rem;">A person makes every move, one import or one row at a time, so there is never a conflict to resolve.</p>
-          </div>
-        </div>
-      </div>
-    </figure>
-  </div>
-</section>
-
-<!-- ============ SAFEGUARDS ============ -->
-<section class="act trust">
-  <div class="wrap col read-wide">
-    <h2 class="act-thesis">Three safeguards kept pricing consistent across every proposal.</h2>
-
-    <ul class="bullets">
-      <li><strong>Locked on send · Phase 1.</strong> Once a proposal is sent, its prices are fixed. The version a client signs is the version they received.</li>
-      <li><strong>Shared pricing tables · Phase 2.</strong> Teams save a pricing table once and reuse it across proposals. Only its owner, typically the sales manager, can edit it, so every proposal built from it carries the same prices.</li>
-      <li><strong>Price provenance · Phase 2, with the notifications team.</strong> Each line shows where its price came from and flags any override, so a reviewer can see when a proposal departs from the catalog.</li>
-    </ul>
-
-    <p>Each time the system showed more, whether a log, an icon or an extra confirmation, reps trusted it more.</p>
-  </div>
-</section>
-
-<!-- ============ OUTCOME ============ -->
-<section class="act impact">
-  <div class="wrap col read-wide">
-    <h2 class="act-thesis">Building a priced proposal got faster and far more reliable.</h2>
-  </div>
-
-  <div class="wrap">
-    <div class="impact-grid reveal">
-      <div class="cell"><span class="n">~25%</span><span class="l">Less time from template to sent</span></div>
-      <div class="cell"><span class="n">50→87.5%</span><span class="l">Task completion, accounts struggling with v3 pricing tables</span></div>
     </div>
+  </figure>
+</section>
+
+<!-- 02 ============ DISCOVERY ============ -->
+<section class="ph ph--l" id="phase-2" aria-labelledby="phase-2-t">
+  <div class="ph-head">
+    <p class="ph-label">02 / Discovery &amp; research</p>
+    <h2 class="ph-h" id="phase-2-t">Most customers didn't need CPQ. They needed one price list.</h2>
+    <p class="ph-lede">About fifteen customer interviews, including four with super users at mid-market agencies, showed two different groups behind the CPQ brief.</p>
+    <details class="ph-more">
+      <summary>Full story</summary>
+      <div class="ph-more-body">
+        <p>The original brief was a full CPQ: configuration, pricing, quoting, approvals and guided selling. About fifteen customer interviews, including four with super users at mid-market agencies, showed two different groups behind that brief.</p>
+        <p>A minority were large franchises that needed pricing logic set up for their industry. Most were agencies that needed one reliable catalog to quote from. Building franchise logic first would have made most customers wait for features they didn't need.</p>
+      </div>
+    </details>
   </div>
+  <figure class="ph-plat" aria-label="The two groups behind the brief">
+    <div class="ph-split">
+      <div class="ph-cell">
+        <p class="ph-k">A minority of customers</p>
+        <h3>Large franchises</h3>
+        <p>Needed industry-specific pricing logic: configuration rules set up for how their industry sells.</p>
+      </div>
+      <div class="ph-cell is-pick">
+        <p class="ph-k">Most customers · Phase 1 focus</p>
+        <h3>Agencies</h3>
+        <p>Needed one reliable price list that every proposal quotes from.</p>
+      </div>
+    </div>
+  </figure>
+</section>
 
-  <div class="wrap col read-wide">
-    <p>Across the rollout cohort, which started with 100 companies, the time from duplicating a template to sending a proposal dropped by about 25%.</p>
+<!-- 03 ============ INSIGHT ============ -->
+<section class="ph ph--wide-r" id="phase-3" aria-labelledby="phase-3-t">
+  <div class="ph-head">
+    <p class="ph-label">03 / Insight &amp; definition</p>
+    <h2 class="ph-h" id="phase-3-t">We cut a full CPQ brief down to the part nobody trusted: the price.</h2>
+    <p class="ph-lede">Reps weren't losing time to configuration logic; they were losing it to not trusting the price they started from.</p>
+    <details class="ph-more">
+      <summary>Full story</summary>
+      <div class="ph-more-body">
+        <p>The brief was a full CPQ product: configuration, pricing, quoting, approvals and guided selling. Four sprints of interviews argued against building it that way. Reps weren't losing time to configuration logic; they were losing it to not trusting the price they started from. So Phase 1 narrowed to the Pricing Catalog, with the rest of CPQ to follow on top of it.</p>
+        <p>The PM and I co-led the CPQ roadmap. I brought the research case for narrowing Phase 1 to a pricing catalog, with the rest of CPQ lined up behind it as development resources came free.</p>
+        <p>Four principles the cut committed us to:</p>
+        <ol class="ph-more-list">
+          <li><strong>Start from what they already have.</strong> Reps' prices already lived in spreadsheets, so the catalog needed a way to bring them in. (Delivered in Phase 2 with CSV import.)</li>
+          <li><strong>One price list, every proposal.</strong> The catalog is the source, and every pricing table pulls from it.</li>
+          <li><strong>No silent automation.</strong> A person makes every change to a price, and the change is visible.</li>
+          <li><strong>Fail safely.</strong> Protect the number without blocking the rep from sending.</li>
+        </ol>
+      </div>
+    </details>
+  </div>
+  <figure class="ph-plat" data-exit="r" aria-label="The full CPQ brief, and the part Phase 1 kept">
+    <ol class="ph-scope">
+      <li>Configuration</li>
+      <li class="is-pick"><span class="ph-k">Phase 1</span>Pricing</li>
+      <li>Quoting</li>
+      <li>Approvals</li>
+      <li>Guided selling</li>
+    </ol>
+    <figcaption class="ph-cap">The full CPQ brief. Phase 1 kept the pricing; the rest was lined up to follow on top of it.</figcaption>
+  </figure>
+</section>
 
-    <p>For accounts that had fully moved from v2 to v3 but were struggling with v3's pricing tables, task completion rose from 50% to 87.5%. More of them stayed on v3 instead of reverting to v2.</p>
-
-    <p>Every proposal a team sent now pulled its prices from the same catalog.</p>
+<!-- 04 ============ THE FORK ============
+     The road turns off toward two-way sync and stops at a closed
+     barrier; the explanation sits inside the bend. Only after it does
+     the main road carry on to the catalog that shipped. -->
+<section class="ph ph--fork ph--major" id="phase-4" aria-labelledby="phase-4-t">
+  <div class="ph-head">
+    <p class="ph-label">04 / Exploration &amp; decision</p>
+    <h2 class="ph-h" id="phase-4-t">I spent two weeks pushing for two&#8209;way sync. Then I recommended we kill it.</h2>
+    <p class="ph-lede">Live, two-way sync between the catalog and customers' spreadsheets looked like the shortest path to one price list.</p>
+    <details class="ph-more">
+      <summary>Full story</summary>
+      <div class="ph-more-body">
+        <p>I started out arguing for live, two-way sync between the catalog and customers' spreadsheets. It looked like the shortest path to one price list.</p>
+        <p>A feasibility spike with engineering showed the flaw. When both sides changed the same price, any resolution would silently overwrite one of them. That broke our own no-silent-automation principle, in a product where a wrong number ends up in a signed contract.</p>
+        <blockquote>“We want the system to update prices, but only if we know when it happens. Surprises would erode our clients' trust.”<cite>Account Director, marketing agency</cite></blockquote>
+        <p>So I recommended cutting it. Phase 1 shipped a catalog that people maintain themselves, where every change is a deliberate move and conflicts can't happen. Phase 2 added CSV import, so reps could start from the spreadsheet they already had instead of retyping it.</p>
+      </div>
+    </details>
+  </div>
+  <div class="ph-dead">
+    <p class="ph-k">Two-way live sync · Killed at feasibility</p>
+    <figure class="sync" data-sync aria-label="Illustration: both sides edit the same price, then sync">
+      <div class="sync-pair">
+        <div class="sync-cell"><span class="sync-src">Proposify</span><span class="sync-val" data-a>$24,999</span></div>
+        <span class="sync-ar" aria-hidden="true">⇄</span>
+        <div class="sync-cell"><span class="sync-src">Customer sheet</span><span class="sync-val" data-b>$24,999</span></div>
+      </div>
+      <div class="sync-foot">
+        <p class="sync-out" aria-live="polite">Both sides edit the same $24,999 price. Whose number wins?</p>
+        <button type="button" class="sync-btn" hidden>Edit both, then sync</button>
+      </div>
+      <figcaption class="sync-note">Illustration</figcaption>
+    </figure>
+    <p class="ph-dead-p">A feasibility spike with engineering showed the flaw. When both sides changed the same price, any resolution would silently overwrite one of them.</p>
+    <p class="ph-dead-p">That broke our own no-silent-automation principle, in a product where a wrong number ends up in a signed contract.</p>
   </div>
 </section>
+
+<!-- 05 ============ SOLUTION ============ -->
+<section class="ph ph--wide-l ph--major" id="phase-5" aria-labelledby="phase-5-t">
+  <div class="ph-head">
+    <p class="ph-label">05 / Solution &amp; implementation</p>
+    <h2 class="ph-h" id="phase-5-t">One catalog every proposal pulls its prices from.</h2>
+    <p class="ph-lede">Phase 1 shipped a catalog that people maintain themselves, where every change is a deliberate move and conflicts can't happen.</p>
+  </div>
+  <figure class="ph-plat" data-exit="l" aria-label="The Pricing Library: an Enterprise Platform License with its cost, list price, default quantity and a locked price">
+    <div class="mock">
+      <div class="mock-app">
+        <div class="mock-side">
+          <div class="mock-brand">Pricing Library</div>
+          <div class="mock-nav-item on">Products</div>
+          <div class="mock-nav-item">Bundles</div>
+          <div class="mock-nav-item">Approvals</div>
+          <div class="mock-nav-item">Analytics</div>
+        </div>
+        <div class="mock-main">
+          <div class="mock-back"><span class="bk" aria-hidden="true">&#8592;</span><div><div class="mock-title">Enterprise Platform License</div>
+          <div class="mock-desc">SKU: EPL-001</div></div></div>
+          <div class="mock-tabs">
+            <span class="on">Details</span><span>Add-ons</span><span>Dependencies</span><span>Volume Pricing</span><span>Bundles</span><span>Permissions</span>
+          </div>
+          <table class="mock-table">
+            <tr><th>Field</th><th>Value</th></tr>
+            <tr><td>Cost</td><td>$8,000</td></tr>
+            <tr><td>List Price</td><td>$24,999 <span class="mock-pill">Suggested: $11,200 avg.</span></td></tr>
+            <tr><td>Default Quantity</td><td>1</td></tr>
+            <tr><td>Lock Price</td><td>Enabled</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <figcaption class="ph-flow">
+      <div class="flow" aria-label="Spreadsheet to CSV import to Pricing Catalog, which proposals insert from and save to">
+        <span class="node">Spreadsheet</span><span class="ar">→</span><span class="node">CSV import <em>Phase 2</em></span><span class="ar">→</span><span class="node sys">Pricing Catalog</span><span class="ar">⇄</span><span class="node">Proposal</span>
+      </div>
+      <p>A person makes every move, one import or one row at a time, so there is never a conflict to resolve.</p>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- 06 ============ SAFEGUARDS ============ -->
+<section class="ph ph--l" id="phase-6" aria-labelledby="phase-6-t">
+  <div class="ph-head">
+    <p class="ph-label">06 / Safeguards &amp; iteration</p>
+    <h2 class="ph-h" id="phase-6-t">Three safeguards kept pricing consistent across every proposal.</h2>
+    <p class="ph-lede">Each time the system showed more, whether a log, an icon or an extra confirmation, reps trusted it more.</p>
+    <details class="ph-more">
+      <summary>Full story</summary>
+      <div class="ph-more-body">
+        <p><strong>Locked on send (Phase 1).</strong> Once a proposal is sent, its prices are fixed. The version a client signs is the version they received.</p>
+        <p><strong>Shared pricing tables (Phase 2).</strong> Teams save a pricing table once and reuse it across proposals. Only its owner, typically the sales manager, can edit it, so every proposal built from it carries the same prices.</p>
+        <p><strong>Price provenance (Phase 2, with the notifications team).</strong> Each line shows where its price came from and flags any override, so a reviewer can see when a proposal departs from the catalog.</p>
+      </div>
+    </details>
+  </div>
+  <figure class="ph-plat" aria-label="Three safeguards">
+    <ol class="ph-rows">
+      <li><p class="ph-k">Phase 1</p><div><h3>Locked on send</h3><p>Once a proposal is sent, its prices are fixed.</p></div></li>
+      <li><p class="ph-k">Phase 2</p><div><h3>Shared pricing tables</h3><p>Only the owner can edit one, so every proposal built from it carries the same prices.</p></div></li>
+      <li><p class="ph-k">Phase 2</p><div><h3>Price provenance</h3><p>Each line shows where its price came from and flags any override.</p></div></li>
+    </ol>
+  </figure>
+</section>
+
+<!-- 07 ============ OUTCOMES ============ -->
+<section class="ph ph--r ph--end" id="phase-7" aria-labelledby="phase-7-t">
+  <div class="ph-head">
+    <p class="ph-label">07 / Outcomes</p>
+    <h2 class="ph-h" id="phase-7-t">Building a priced proposal got faster and far more reliable.</h2>
+    <p class="ph-lede">Every proposal a team sent now pulled its prices from the same catalog.</p>
+  </div>
+  <figure class="ph-plat" aria-label="Results">
+    <ul class="ph-metrics">
+      <li><span class="ph-n">~25%</span><h3>Less time from template to sent</h3><p>From duplicating a template to sending, across a rollout cohort that started with 100 companies.</p></li>
+      <li><span class="ph-n">50→87.5%</span><h3>Task completion</h3><p>Accounts that had moved to v3 but struggled with its pricing tables. More of them stayed on v3 instead of reverting to v2.</p></li>
+    </ul>
+  </figure>
+</section>
+
+</div>
 
 <section class="next">
   <div class="wrap">
