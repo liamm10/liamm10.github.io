@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Proposify proposal editor case study · Liam Mackenzie</title>
-<meta name="description" content="Rebuilding a proposal editor customers needed. A product design case study by Liam Mackenzie.">
+<meta name="description" content="Rebuilding Proposify's proposal editor. A product design case study by Liam Mackenzie.">
 <meta name="author" content="Liam Mackenzie">
 <meta name="theme-color" content="#f5f4f0">
 <link rel="canonical" href="https://liammackenzie.net/work/proposify-editor/">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Liam Mackenzie">
 <meta property="og:title" content="Proposify proposal editor case study">
-<meta property="og:description" content="Rebuilding a proposal editor customers needed. A product design case study by Liam Mackenzie.">
+<meta property="og:description" content="Rebuilding Proposify's proposal editor. A product design case study by Liam Mackenzie.">
 <meta property="og:url" content="https://liammackenzie.net/work/proposify-editor/">
 <meta property="og:image" content="https://liammackenzie.net/assets/images/og-image.jpg?v=2">
 <meta property="og:image:width" content="1200">
@@ -28,8 +28,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/case-path.css?v=20261219h">
+<link rel="stylesheet" href="/css/case-water.css?v=20261219h">
 <script>document.documentElement.classList.add('js');</script>
 <script src="/js/main.js" defer></script>
+<script src="/js/case-water.js?v=20261219h" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -60,8 +63,8 @@
     },
     {
       "@type": "Article",
-      "headline": "Rebuilding a proposal editor customers needed",
-      "description": "Rebuilding a proposal editor customers needed. A product design case study by Liam Mackenzie.",
+      "headline": "Rebuilding Proposify's proposal editor",
+      "description": "Rebuilding Proposify's proposal editor. A product design case study by Liam Mackenzie.",
       "url": "https://liammackenzie.net/work/proposify-editor/",
       "mainEntityOfPage": "https://liammackenzie.net/work/proposify-editor/",
       "image": "https://liammackenzie.net/assets/images/og-image.jpg?v=2",
@@ -130,11 +133,11 @@
 <main>
 
 
-<header class="study-hero staged-hero" style="--stage:#a65a3a">
+<header class="study-hero staged-hero" style="--stage:#3c5560">
   <div class="hero-crate" aria-hidden="true"></div>
   <div class="wrap col read-wide">
     <p class="eyebrow">Proposify Proposal Editor, Product Designer.</p>
-    <h1 class="rw full" data-rw-now>Rebuilding a proposal editor<br>customers needed</h1>
+    <h1 class="rw full" data-rw-now>Rebuilding Proposify's<br>proposal editor</h1>
     <div class="metrics" style="margin-top:2.1rem;margin-bottom:0;">
       <div class="metric"><span class="n">45→15</span><span class="l">Minutes to prepare a quote</span></div>
       <div class="metric"><span class="n">2.4×</span><span class="l">Higher user engagement</span></div>
@@ -144,274 +147,261 @@
 
 <section class="meta-block reveal">
   <div class="wrap">
+    <p class="mb-intro">Proposify makes proposal software for sales teams. When I joined, its new editor, V3, could handle text and images and not much else, so a lot of customers were still going back to the old one. I led design on the editor as it grew from there.</p>
     <div>
-      <h2 class="mb-h">What I owned</h2>
+      <h2 class="mb-h">What I led</h2>
       <ul class="bullets">
-        <li>Product strategy and MVP definition, from weekly super-user interviews</li>
-        <li>Editor foundation: block system, interaction model, toolbar, sections, undo/redo</li>
-        <li>Content reuse: variables, custom fields, template-to-proposal workflow</li>
-        <li>Pricing table, redesigned progressively into a real quoting surface</li>
+        <li>What went into the first release, and what got phased</li>
+        <li>The block system, and how blocks are selected, moved and edited</li>
+        <li>Variables, custom fields and creating proposals from templates</li>
+        <li>The pricing table</li>
       </ul>
     </div>
     <div>
-      <h2 class="mb-h">Constraints</h2>
+      <h2 class="mb-h">Team and constraints</h2>
       <ul class="bullets">
-        <li>An installed base working around the gaps, and reverting to V2</li>
-        <li>Four engineers, a tech lead, one PM, and the head of product</li>
-        <li>No rewrite available, incremental only</li>
-        <li>Every pattern set here would become the foundation for what came next</li>
+        <li>Four engineers, a tech lead, one PM and the head of product</li>
+        <li>No rewrite: every change went into the live editor</li>
+        <li>Customers already working around the gaps</li>
+        <li>I also worked on parts of approvals and signing, contacts, content libraries, the V2 to V3 migration and integrations</li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- ============ PROBLEM ============ -->
-<section class="act problem">
-  <div class="wrap col read-wide">
-    <h2 class="act-thesis">A thin editor doesn't fail loudly. People just quietly use the old one.</h2>
+<!-- ============ THE CROSSING ============
+     Seven destinations on open water. The boat leaves a dock above the
+     first one, crosses to each in turn as the reader scrolls, turns back
+     at the rocks in 04 and ties up beside the results. js/case-water.js
+     draws it. -->
+<div class="route route--water" data-water>
 
-    <p>When I joined, V3 was the future of the product and barely a document editor. Text and images worked; almost nothing else did. Tables couldn't do real work and nothing let you reuse content, so customers rebuilt the same proposal by hand every time. People tried V3, hit a wall, and went back to V2, a platform that had already reached its technical limits.</p>
+<!-- 01 ============ CONTEXT ============ -->
+<section class="ph wv-l wv-big" id="phase-1" aria-labelledby="phase-1-t">
+  <div class="ph-head">
+    <p class="ph-label">01 / Context</p>
+    <h2 class="ph-h" id="phase-1-t">Where V3 was when I joined</h2>
+    <p class="ph-lede">Text and images worked. Tables couldn't do much, and there was no way to reuse content, so people rebuilt the same proposal by hand each time. Plenty of them went back to V2, even though V2 had already hit its technical limits.</p>
   </div>
+  <figure class="ph-plat">
+    <div class="wv-crop">
+      <img src="/assets/images/editor-before.png" width="1440" height="1024" loading="lazy" decoding="async" alt="The proposal editor before the rebuild: an empty white page titled About Us, a formatting toolbar across the top, and a Content panel on the right offering only four blocks: Text, Image, Video and Table.">
+      <span class="wv-mark" aria-hidden="true"></span>
+      <span class="wv-note" aria-hidden="true">The whole block library</span>
+    </div>
+    <figcaption class="wv-cap">V3 when I joined</figcaption>
+  </figure>
+</section>
 
-  <div class="wrap">
-    <figure class="fig reveal">
-      <div class="fig-body">
-        <div class="shot-img">
-          <img src="/assets/images/editor-before.png" width="1440" height="1024" loading="lazy" decoding="async" alt="The proposal editor before the rebuild: an empty white page titled About Us, a formatting toolbar across the top, and a Content panel on the right offering only four blocks: Text, Image, Video and Table.">
-        </div>
+<!-- 02 ============ DISCOVERY ============ -->
+<section class="ph wv-split" id="phase-2" aria-labelledby="phase-2-t">
+  <div class="ph-head">
+    <p class="ph-label">02 / Discovery</p>
+    <h2 class="ph-h" id="phase-2-t">Understanding the gaps in V3</h2>
+    <p class="ph-lede">Every Thursday I met with one to five of our heaviest users, for as long as I was on the product. The same problems kept coming up, often from the same accounts.</p>
+    <details class="ph-more">
+      <summary>Full story</summary>
+      <div class="ph-more-body">
+        <p>Some of those accounts were the ones going back to V2. Each week I'd hear where they got stuck, work out what was causing it, scope a small fix with PM and engineering, ship it, and show it to the same people the next Thursday.</p>
+        <p>Richer block interactions and a proper pricing table had been left out of the first release as too big. These sessions are what brought them back into the conversation: it's hard to set aside the same request from the same customers, week after week.</p>
       </div>
-    </figure>
+    </details>
   </div>
-</section>
-
-<!-- ============ WHAT WE LEARNED ============ -->
-<section class="act learned">
-  <div class="wrap col read-wide">
-    <h2 class="act-thesis">Customers weren't rejecting V3. Every return to V2 was a specific, findable gap.</h2>
-
-    <p>To find them, I ran a standing Thursday session with one to five of the editor's heaviest users, for as long as I was on the product. Every week followed the same loop:</p>
-
-    <ol class="loop">
-      <li><span class="ln">01</span><span class="lt">Listen</span><span class="ld">Hear the friction from the people using it hardest.</span></li>
-      <li><span class="ln">02</span><span class="lt">Diagnose</span><span class="ld">Work out what is actually causing it.</span></li>
-      <li><span class="ln">03</span><span class="lt">Scope</span><span class="ld">Define the smallest version worth shipping, agreed with PM and engineering.</span></li>
-      <li><span class="ln">04</span><span class="lt">Ship</span><span class="ld">Design it and get it out.</span></li>
-      <li class="again"><span class="ln">&#8635;</span><span class="lt">Re-test</span><span class="ld">Back in front of the same people the following Thursday.</span></li>
+  <figure class="ph-plat" aria-label="Building a proposal in V3, and where it broke down">
+    <ol class="ph-rows wv-flow">
+      <li class="is-gap"><p class="ph-k">Gap</p><div><h3>Start from a template</h3><p>Nothing could be reused, so each proposal was rebuilt by hand.</p></div></li>
+      <li><p class="ph-k">Worked</p><div><h3>Write and lay it out</h3><p>Text and images were fine.</p></div></li>
+      <li class="is-gap"><p class="ph-k">Gap</p><div><h3>Price it</h3><p>Tables couldn't do real work.</p></div></li>
+      <li class="is-back"><p class="ph-k">&#8617;</p><div><h3>Back to V2</h3><p>When they hit one of these gaps, people went back to the old editor.</p></div></li>
     </ol>
-  </div>
+    <figcaption class="ph-cap">Building a proposal in V3, pieced together from the session notes</figcaption>
+  </figure>
 </section>
 
-<!-- ============ KEY PRODUCT DECISION ============ -->
-<section class="act decision-act">
-  <div class="wrap col read-wide">
-    <h2 class="act-thesis">We phased the big capabilities instead of cutting them.</h2>
-
-    <p>Richer block interactions and a real pricing table were first judged too large for a V3 MVP, and the concern was fair. But the interview record showed the same limitations week after week, from the same accounts, including the ones reverting to V2. That turned my opinion into a pattern with names attached.</p>
-
-    <p>With the PM and tech lead, I split the work into phases around one rule: build the interaction model first, so every block and feature added later would inherit it instead of becoming another special case.</p>
-  </div>
-
-  <div class="wrap">
-    <figure class="fig reveal">
-      <div class="fig-body">
-        <div class="journey">
-          <div class="jlabel">In the order it was built</div>
-          <div class="jsteps">
-            <div class="jstep buried"><span class="sn">Start</span>Text and images</div>
-            <div class="jstep"><span class="sn">01</span>Block system</div>
-            <div class="jstep"><span class="sn">02</span>Toolbar &amp; sections</div>
-            <div class="jstep"><span class="sn">03</span>Variables &amp; custom fields</div>
-            <div class="jstep"><span class="sn">04</span>Pricing table</div>
-            <div class="jstep"><span class="sn">05</span>Video and shapes</div>
-            <div class="jstep entry"><span class="sn">Then</span>CPQ foundation</div>
-          </div>
-        </div>
+<!-- 03 ============ STRATEGY ============ -->
+<section class="ph wv-l" id="phase-3" aria-labelledby="phase-3-t">
+  <div class="ph-head">
+    <p class="ph-label">03 / Priorities</p>
+    <h2 class="ph-h" id="phase-3-t">Deciding what to build first</h2>
+    <p class="ph-lede">Better blocks and a real pricing table looked like separate projects, but both depended on how a block gets selected, moved, edited and undone. We built that part first.</p>
+    <details class="ph-more">
+      <summary>Full story</summary>
+      <div class="ph-more-body">
+        <p>The worry about scope was fair. We had four engineers, a live product and no rewrite on the table. I brought the session notes, and instead of cutting the bigger features, the PM, tech lead and I split them into phases.</p>
+        <p>The one rule was to get the interaction model right first, so later blocks would inherit it rather than each working a little differently. Variables and the pricing table came next, then video and shape blocks.</p>
       </div>
-    </figure>
+    </details>
   </div>
+  <figure class="ph-plat" aria-label="What each phase was built on">
+    <ol class="wv-deps">
+      <li class="is-pick"><p class="ph-k">01&#8211;02 &middot; First</p><div class="wv-chips"><span>Block system</span><span>Toolbar &amp; sections</span><span>Undo and redo</span></div></li>
+      <li><p class="ph-k">03&#8211;05 &middot; Next</p><div class="wv-chips"><span>Variables &amp; custom fields</span><span>Pricing table</span><span>Video &amp; shapes</span></div></li>
+      <li><p class="ph-k">Later</p><div class="wv-chips"><span>CPQ</span></div></li>
+    </ol>
+    <figcaption class="ph-cap">The order we built things in</figcaption>
+  </figure>
 </section>
 
-<!-- ============ WHAT WE BUILT ============ -->
-<section class="act built">
-  <div class="wrap col read-wide">
-    <h2 class="act-thesis">One interaction model for every block, and everything built on top of it.</h2>
-
-    <ul class="bullets">
-      <li><strong>Block foundation.</strong> Image, video, shape, table and text blocks that all behave the same way, with a WYSIWYG toolbar, a sections panel and undo you can trust. The other designers carried these patterns into the design system.</li>
-      <li><strong>Reusable content.</strong> Variables and custom fields, created once and used in every template, so a proposal fills itself in instead of being retyped. Field values lock once a proposal is sent, which made them safe to automate against.</li>
-      <li><strong>A pricing table you can quote from.</strong> Rebuilt progressively with in-canvas editing, recurring pricing, optional items, discounts and subtotals.</li>
-    </ul>
-  </div>
-
-  <div class="wrap">
-    <figure class="fig reveal">
-      <div class="fig-body">
-        <div class="mock">
-          <div class="mock-editor">
-            <div class="ed-rail"><i class="brand"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
-            <div class="ed-top">
-              <div>
-                <div class="ed-title">City of Toronto | New Public Installation Space 2025</div>
-                <div class="ed-meta"><span>Draft</span><span>Saved</span></div>
-              </div>
-              <div class="ed-actions"><span class="ed-bar w2"></span><span class="ed-bar w2"></span><span class="ed-share">Share</span><span class="ed-avatar"></span></div>
+<!-- 04 ============ THE ROCKS ============
+     The boat turns off toward the generic copy/paste, finds the rocks
+     and comes about; the explanation sits inside that turn, and the
+     revised approach is the next phase. -->
+<section class="ph wv-fork" id="phase-4" aria-labelledby="phase-4-t">
+  <div class="ph-head">
+    <p class="ph-label">04 / Iteration</p>
+    <h2 class="ph-h" id="phase-4-t">Where copy and paste fell short</h2>
+    <p class="ph-lede">My first version pasted plain text, with no font styles, formatting or structure, and no rules for whose styling should win. Testing it with users showed it wasn't what people expected, so we pulled it and started again.</p>
+    <details class="ph-more">
+      <summary>Full story</summary>
+      <div class="ph-more-body">
+        <p>The first version was a simple copy and paste for text. It didn't bring over font styles, formatting or structure, and it didn't have any inherit rules.</p>
+        <p>Research and user testing focused on what people expected to happen when they pasted. Text should keep its own spot styling and structure. Text without spot styling should pick up the default style of the proposal it's pasted into, so an unstyled paragraph looks like it belongs there. We rebuilt copy and paste around those rules.</p>
+        <p>When copy and paste reached the other blocks, we hit a second problem. Treating every block the same broke pricing tables: the pasted copy showed the same numbers, but its formulas were gone and its variables weren't connected to anything. QA caught it before customers saw it, and we moved to copy behaviour set per block type.</p>
+        <figure class="paste" data-paste aria-label="Illustration: pasting text from one proposal into another">
+          <div class="paste-pair">
+            <div class="paste-doc is-src">
+              <span class="sync-src">Copied from &middot; default serif</span>
+              <div class="paste-body"><p class="pd-h">Scope of work</p><p>Install and configure the platform, with <b>onsite training</b> in week two.</p></div>
             </div>
-            <div class="ed-toolbar">
-              <span class="ed-bar w3"></span><span class="sep"></span>
-              <span class="ed-bar w4"></span><span class="ed-bar w2"></span><span class="sep"></span>
-              <span class="ed-bar w1"></span><span class="ed-bar w1"></span><span class="ed-bar w1"></span><span class="sep"></span>
-              <span class="ed-bar w2"></span>
-            </div>
-            <div class="ed-canvas">
-              <div class="ed-section"><span class="name">Overview</span><span class="tools"><span class="ed-bar w1"></span><span class="ed-bar w1"></span><span class="ed-bar w1"></span></span></div>
-              <div class="ed-page">
-                <div style="font-size:.95rem;font-weight:600;margin-bottom:.6rem;">Scope of Work</div>
-                <span class="ed-line" style="width:100%;"></span>
-                <span class="ed-line" style="width:88%;"></span>
-                <span class="ed-line" style="width:64%;margin-bottom:.9rem;"></span>
-                <span class="ed-blocktools">&#9781; &#9723;</span>
-                <div class="ed-block" style="height:66px;background:#f7f9fa;border:1px solid var(--ed-line);display:flex;align-items:center;justify-content:center;color:var(--ed-muted);">Video block, selected</div>
-                <p style="margin:.9rem 0 0;color:#9aa8ae;">+ Add block</p>
-              </div>
-            </div>
-            <div class="ed-panel">
-              <div class="ed-panel-title">Block Settings</div>
-              <div class="grp">Video</div>
-              <div class="field"><span>Full width</span><span>&#9662;</span></div>
-              <div class="row"><span>Autoplay</span><span class="ed-toggle"></span></div>
+            <div class="paste-doc is-dst">
+              <span class="sync-src">Pasted into &middot; default sans</span>
+              <div class="paste-body" data-out><p class="pd-h">Scope of work</p><p>Install and configure the platform, with <b>onsite training</b> in week two.</p></div>
             </div>
           </div>
-        </div>
-      </div>
-    </figure>
-  </div>
-
-  <div class="wrap">
-    <figure class="fig reveal">
-      <div class="fig-body">
-        <div class="mock">
-          <div class="mock-editor">
-            <div class="ed-rail"><i class="brand"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
-            <div class="ed-top">
-              <div>
-                <div class="ed-title">City of Toronto | New Public Installation Space 2025</div>
-                <div class="ed-meta"><span>Draft</span><span>Saved</span></div>
-              </div>
-              <div class="ed-actions"><span class="ed-bar w2"></span><span class="ed-bar w2"></span><span class="ed-share">Share</span><span class="ed-avatar"></span></div>
+          <div class="paste-foot">
+            <div class="paste-tabs" role="group" aria-label="Which version" hidden>
+              <button type="button" data-v="first" aria-pressed="false">First version</button>
+              <button type="button" data-v="rebuilt" aria-pressed="true">Rebuilt</button>
             </div>
-            <div class="ed-toolbar">
-              <span class="ed-bar w3"></span><span class="sep"></span>
-              <span class="ed-bar w4"></span><span class="ed-bar w2"></span><span class="sep"></span>
-              <span class="ed-bar w1"></span><span class="ed-bar w1"></span><span class="ed-bar w1"></span><span class="sep"></span>
-              <span class="ed-bar w2"></span>
-            </div>
-            <div class="ed-canvas">
-              <div class="ed-section"><span class="name">Overview</span><span class="tools"><span class="ed-bar w1"></span><span class="ed-bar w1"></span><span class="ed-bar w1"></span></span></div>
-              <div class="ed-page">
-                <span class="ed-blocktools">&#9781; &#9723;</span>
-                <div class="ed-block">
-                  <table class="ed-table" data-pricing data-discount="0.10">
-                    <thead>
-                      <tr class="type"><th></th><th><em>Aa</em> Text</th><th><em>$</em> Currency</th><th><em>x</em> Multiplier</th><th><em>$</em> Subtotal</th></tr>
-                    </thead>
-                    <tbody>
-                      <tr class="head"><td class="drag"></td><td>Item Name</td><td class="num">Price</td><td class="num">Qty</td><td class="num">Subtotal</td></tr>
-                      <tr data-price="18000"><td class="drag">&#8942;&#8942;</td><td><strong>Implementation</strong><br><span style="color:#8a969c;">One-time</span></td><td class="num">$18,000</td><td class="num">1</td><td class="num">$18,000</td></tr>
-                      <tr data-price="2400"><td class="drag">&#8942;&#8942;</td><td><strong>Premium Support</strong><br><span style="color:#8a969c;">Recurring, annual</span></td><td class="num">$2,400</td><td class="num">1</td><td class="num">$2,400/yr</td></tr>
-                      <tr data-price="1200" data-optional><td class="drag">&#8942;&#8942;</td><td><span class="opt-toggle"></span><strong>Onsite Training</strong><br><span style="color:#8a969c;">Optional, click to add</span></td><td class="num">$1,200</td><td class="num line-qty">1</td><td class="num line-total">$1,200</td></tr>
-                    </tbody>
-                    <tfoot>
-                      <tr><td class="drag"></td><td colspan="3" class="num" style="color:#5f7883;font-weight:400;">After 10% discount</td><td class="num"><span class="subtotal-val">Subtotal $18,360</span></td></tr>
-                    </tfoot>
-                  </table>
-                </div>
-                <p class="mock-hint" style="margin-top:.8rem;">Try it: toggle the optional line item</p>
-              </div>
-            </div>
-            <div class="ed-panel">
-              <div class="ed-panel-title">Table Settings</div>
-              <div class="grp">Pricing</div>
-              <div class="field"><span>Decimals: 2</span><span>&#9662;</span></div>
-              <div class="row"><span>Table footer</span><span class="ed-toggle"></span></div>
-            </div>
+            <p class="sync-out" aria-live="polite">The heading and the bold came with it. Everything unstyled took the new proposal's default style.</p>
           </div>
-        </div>
+          <figcaption class="sync-note">Illustration</figcaption>
+        </figure>
       </div>
-      <figcaption><span class="fig-live">Interactive</span></figcaption>
-    </figure>
+    </details>
   </div>
+  <div class="ph-dead" aria-hidden="true"></div>
 </section>
 
-<!-- ============ KEY TRADE-OFF ============ -->
-<section class="act tradeoff">
-  <div class="wrap col read-wide">
-    <h2 class="act-thesis">My first copy/paste worked for every block except the one that mattered.</h2>
-
-    <p>It treated every block the same: copy the markup, paste the markup. That worked for text, headings and images, which is why it reached QA. But a pricing block holds live formulas and variable bindings, so a pasted copy looked identical and was quietly connected to nothing. QA caught it before customers did, and we traded the simple generic handler for per-block copy behaviour, where each block declares what duplicating it means. More work, and the version that shipped.</p>
-  </div>
-
-  <div class="wrap">
-    <figure class="fig reveal">
-      <div class="fig-body">
-        <div class="decision">
-          <div class="dp killed">
-            <span class="tag">✕ Shipped to QA, then pulled</span>
-            <h3>One generic markup handler</h3>
-            <div class="flow">
-              <span class="node">Block</span>
-              <span class="ar">→</span>
-              <span class="node">Copy markup</span>
-              <span class="ar">→</span>
-              <span class="node">Paste markup</span>
-            </div>
-            <span class="clash">Pricing table pastes as a lookalike: formulas gone, {{variables}} unbound, totals frozen.</span>
-            <p style="margin-top:1rem;">Simple and general. Treats a binding as if it were decoration.</p>
-          </div>
-          <div class="dp shipped">
-            <span class="tag">✓ Shipped</span>
-            <h3>Per-block-type copy behaviour</h3>
-            <div class="flow">
-              <span class="node">Text</span>
-              <span class="ar">→</span>
-              <span class="node sys">copy markup</span>
-            </div>
-            <div class="flow" style="margin-top:.2rem;">
-              <span class="node">Pricing</span>
-              <span class="ar">→</span>
-              <span class="node sys">copy formulas + rebind</span>
-            </div>
-            <p style="margin-top:1rem;">Each block type declares how it duplicates. A block isn't markup; it's a binding, and the editor had to know the difference.</p>
-          </div>
-        </div>
+<!-- 05 ============ SYSTEM DESIGN ============ -->
+<section class="ph wv-l wv-big" id="phase-5" aria-labelledby="phase-5-t">
+  <div class="ph-head">
+    <p class="ph-label">05 / Block design</p>
+    <h2 class="ph-h" id="phase-5-t">Rethinking how blocks behave</h2>
+    <p class="ph-lede">Every block is selected, moved, edited and undone the same way. What happens when you copy one depends on what's in it.</p>
+    <details class="ph-more">
+      <summary>Full story</summary>
+      <div class="ph-more-body">
+        <p>Image, video, shape, table and text blocks share one toolbar, a sections panel and undo. The other designers later carried these patterns into the design system.</p>
+        <p>Copy behaviour is set per block. Text brings its spot styling and structure and takes everything else from the proposal it lands in. A pricing table brings its formulas and reconnects its variables. It was more work than one generic handler, and it's the version that shipped.</p>
+        <p>Variables and custom fields are set up once and used across templates, so proposals fill themselves in. Their values lock once a proposal is sent, which made them safe to automate against.</p>
       </div>
-    </figure>
+    </details>
   </div>
-</section>
-
-<!-- ============ OUTCOME ============ -->
-<section class="act impact">
-  <div class="wrap col read-wide">
-    <h2 class="act-thesis">V3 became a much more capable foundation for proposal creation.</h2>
-  </div>
-
-  <div class="wrap">
-    <div class="impact-grid reveal">
-      <div class="cell"><span class="n">45→15</span><span class="l">Minutes to prepare a quote</span></div>
-      <div class="cell"><span class="n">2.4×</span><span class="l">Higher user engagement</span></div>
+  <figure class="ph-plat" aria-label="One interaction model, with behaviour that depends on the block">
+    <div class="wv-sys">
+      <p class="wv-sys-top"><span class="ph-k">Every block</span>Select, move, set up and undo the same way</p>
+      <div class="wv-sys-cols">
+        <div><h3>Text</h3><p class="ph-k">Holds</p><p>Words, structure and any spot styling</p><p class="ph-k">Copies as</p><p>Its spot styling; the rest takes the new proposal's defaults</p></div>
+        <div class="is-pick"><h3>Pricing table</h3><p class="ph-k">Holds</p><p>Line items, formulas and {{variables}}</p><p class="ph-k">Copies as</p><p>Its formulas, with variables rebound</p></div>
+        <div><h3>Variables &amp; custom fields</h3><p class="ph-k">Holds</p><p>Values created once, used in every template</p><p class="ph-k">On sending</p><p>Values lock</p></div>
+      </div>
     </div>
-  </div>
-
-  <div class="wrap col read-wide">
-    <p class="statement">The pricing and editor architecture established here became part of the foundation for CPQ.</p>
-  </div>
+  </figure>
 </section>
+
+<!-- 06 ============ DELIVERY ============ -->
+<section class="ph wv-r wv-big" id="phase-6" aria-labelledby="phase-6-t">
+  <div class="ph-head">
+    <p class="ph-label">06 / Delivery</p>
+    <h2 class="ph-h" id="phase-6-t">Building the pricing table in steps</h2>
+    <p class="ph-lede">We couldn't rewrite the editor, so the pricing table changed a piece at a time: in-canvas editing, recurring pricing, optional items, discounts and subtotals. Each change went back to the Thursday group the following week.</p>
+  </div>
+  <figure class="ph-plat" aria-label="The pricing table in the editor, with an optional line item you can toggle">
+    <div class="mock">
+      <div class="mock-editor">
+        <div class="ed-rail"><i class="brand"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+        <div class="ed-top">
+          <div>
+            <div class="ed-title">City of Toronto | New Public Installation Space 2025</div>
+            <div class="ed-meta"><span>Draft</span><span>Saved</span></div>
+          </div>
+          <div class="ed-actions"><span class="ed-bar w2"></span><span class="ed-bar w2"></span><span class="ed-share">Share</span><span class="ed-avatar"></span></div>
+        </div>
+        <div class="ed-toolbar">
+          <span class="ed-bar w3"></span><span class="sep"></span>
+          <span class="ed-bar w4"></span><span class="ed-bar w2"></span><span class="sep"></span>
+          <span class="ed-bar w1"></span><span class="ed-bar w1"></span><span class="ed-bar w1"></span><span class="sep"></span>
+          <span class="ed-bar w2"></span>
+        </div>
+        <div class="ed-canvas">
+          <div class="ed-section"><span class="name">Overview</span><span class="tools"><span class="ed-bar w1"></span><span class="ed-bar w1"></span><span class="ed-bar w1"></span></span></div>
+          <div class="ed-page">
+            <span class="ed-blocktools">&#9781; &#9723;</span>
+            <div class="ed-block">
+              <table class="ed-table" data-pricing data-discount="0.10">
+                <thead>
+                  <tr class="type"><th></th><th><em>Aa</em> Text</th><th><em>$</em> Currency</th><th><em>x</em> Multiplier</th><th><em>$</em> Subtotal</th></tr>
+                </thead>
+                <tbody>
+                  <tr class="head"><td class="drag"></td><td>Item Name</td><td class="num">Price</td><td class="num">Qty</td><td class="num">Subtotal</td></tr>
+                  <tr data-price="18000"><td class="drag">&#8942;&#8942;</td><td><strong>Implementation</strong><br><span style="color:#8a969c;">One-time</span></td><td class="num">$18,000</td><td class="num">1</td><td class="num">$18,000</td></tr>
+                  <tr data-price="2400"><td class="drag">&#8942;&#8942;</td><td><strong>Premium Support</strong><br><span style="color:#8a969c;">Recurring, annual</span></td><td class="num">$2,400</td><td class="num">1</td><td class="num">$2,400/yr</td></tr>
+                  <tr data-price="1200" data-optional><td class="drag">&#8942;&#8942;</td><td><span class="opt-toggle"></span><strong>Onsite Training</strong><br><span style="color:#8a969c;">Optional, click to add</span></td><td class="num">$1,200</td><td class="num line-qty">1</td><td class="num line-total">$1,200</td></tr>
+                </tbody>
+                <tfoot>
+                  <tr><td class="drag"></td><td colspan="3" class="num" style="color:#5f7883;font-weight:400;">After 10% discount</td><td class="num"><span class="subtotal-val">Subtotal $18,360</span></td></tr>
+                </tfoot>
+              </table>
+            </div>
+            <p class="mock-hint" style="margin-top:.8rem;">Try it: toggle the optional line item</p>
+          </div>
+        </div>
+        <div class="ed-panel">
+          <div class="ed-panel-title">Table Settings</div>
+          <div class="grp">Pricing</div>
+          <div class="field"><span>Decimals: 2</span><span>&#9662;</span></div>
+          <div class="row"><span>Table footer</span><span class="ed-toggle"></span></div>
+        </div>
+      </div>
+    </div>
+  </figure>
+</section>
+
+<!-- 07 ============ IMPACT ============ -->
+<section class="ph wv-l" id="phase-7" aria-labelledby="phase-7-t">
+  <div class="ph-head">
+    <p class="ph-label">07 / Outcomes</p>
+    <h2 class="ph-h" id="phase-7-t">Outcomes and what I learned</h2>
+    <p class="ph-lede">Both numbers come from product data for the rollout group, roughly 50 to 100 users, and reflect the editor changes together rather than any one feature.</p>
+    <details class="ph-more">
+      <summary>How it was measured</summary>
+      <div class="ph-more-body">
+        <p>Engagement counts actions per user: completing, inviting, sending and approving proposals, compared with V3 before the changes. Time spent in the editor went down over the same period, as more block types and actions were added.</p>
+        <p>The editor work also became part of the base for CPQ. Those results are in the <a href="/work/proposify-cpq/">CPQ case study</a>, kept separate from these.</p>
+      </div>
+    </details>
+  </div>
+  <figure class="ph-plat" aria-label="Results, and looking back">
+    <ul class="ph-metrics">
+      <li><span class="ph-n">45→15</span><h3>Minutes to prepare a quote</h3><p>Measured in product data.</p></li>
+      <li><span class="ph-n">2.4×</span><h3>Higher user engagement</h3><p>Actions per user, such as sending and approving proposals, compared with V3 before the changes.</p></li>
+    </ul>
+    <div class="wv-reflect">
+      <p class="ph-k">Looking back</p>
+      <p>Both copy and paste problems came from deciding what the feature should do before finding out what people expected from it. Next time I'd start by writing down what people expect to happen, and test against that first.</p>
+    </div>
+  </figure>
+</section>
+
+</div>
 
 <section class="next">
   <div class="wrap">
     <a href="/work/ownly/">
       <div>
         <p class="eyebrow">Next case study</p>
-        <h3>Building a custom home reservation product</h3>
+        <h3>Building Ownly's home reservation product</h3>
       </div>
       <span class="arrow">→</span>
     </a>

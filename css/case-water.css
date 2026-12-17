@@ -1,0 +1,200 @@
+/* =========================================================
+   CASE STUDY CROSSING
+   The water version of the case-path journey: same phases, type and
+   platforms (css/case-path.css), with a boat sailing open water between
+   them instead of a road running into them. js/case-water.js draws the
+   boat, its wake, the docks, the rocks and the platforms.
+
+   Every phase sits side by side, alternating, with a clear channel
+   between heading and content for the boat:
+     .wv-l      heading left, content right
+     .wv-big    the same, with more room for an editor or screenshot
+     .wv-r      content left, heading right (with .wv-big: wider content)
+     .wv-split  content left, heading right, a wider channel
+     .wv-fork   the turn toward the rocks on the left, heading right
+   ========================================================= */
+
+.route--water{
+  --boat:84px;         /* boat length; its beam and wake scale from it */
+  --rt:46px;           /* radius of the turn at the rocks */
+  --d:12px;            /* platform depth */
+  padding-top:15rem;
+}
+.route.has-water .ph-plat{background:none;border-color:transparent;}
+.j-water .j-rocks{transition:opacity .6s var(--ease-out);}
+.j-water .j-rocks.j-off{opacity:0;}
+
+/* ---------- compositions ---------- */
+.route--water .ph{align-items:center;}
+.route--water .ph-h{font-size:clamp(2rem,2.75vw,2.6rem);}
+.wv-l .ph-head{grid-column:1 / span 5;grid-row:1;}
+.wv-l .ph-plat{grid-column:7 / -1;grid-row:1;}
+.wv-big .ph-head{grid-column:1 / span 4;}
+.wv-big .ph-plat{grid-column:6 / -1;}
+.wv-r .ph-plat{grid-column:1 / span 6;grid-row:1;}
+.wv-r .ph-head{grid-column:8 / -1;grid-row:1;}
+.wv-r.wv-big .ph-plat{grid-column:1 / span 7;}
+.wv-r.wv-big .ph-head{grid-column:9 / -1;}
+.wv-split .ph-plat{grid-column:1 / span 5;grid-row:1;}
+.wv-split .ph-head{grid-column:8 / -1;grid-row:1;}
+.route--water .wv-fork{align-items:start;}
+.wv-fork .ph-head{grid-column:8 / -1;grid-row:1;}
+.route--water .wv-fork .ph-dead{
+  grid-column:1 / span 6;grid-row:1;
+  padding:calc(var(--boat) * 1.5 + 6px + var(--rt) * 2 + 3rem) 0 0 0;
+}
+
+/* ---------- 01: the editor as it was ---------- */
+.wv-l .ph-plat:has(.wv-crop){padding:clamp(.9rem,1.6vw,1.4rem);}
+.wv-crop{
+  position:relative;overflow:hidden;aspect-ratio:900 / 640;
+  border:1px solid var(--frame-line);background:#fff;
+}
+/* Cropped to x 540-1440, y 0-640 of the 1440 x 1024 screenshot. */
+.wv-crop img{display:block;width:160%;max-width:none;height:auto;margin-left:-60%;}
+/* The Content panel: x 1171-1440, y 104-300. */
+.wv-mark{
+  position:absolute;left:70.1%;top:16.25%;width:29.9%;height:30.6%;
+  border:1.5px solid var(--ac);pointer-events:none;
+}
+.wv-note{
+  position:absolute;right:.4rem;top:calc(46.85% + .5rem);
+  font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.01em;
+  color:var(--ac);background:var(--bg);padding:.3rem .5rem;white-space:nowrap;
+}
+.wv-cap{
+  font-family:var(--mono);font-size:.6875rem;text-transform:uppercase;letter-spacing:.02em;
+  color:var(--ink-2);margin-top:.75rem;
+}
+
+/* ---------- 06: the editor, fitted to its column ---------- */
+.route--water .ph-plat:has(.mock-editor){padding:clamp(.9rem,1.6vw,1.4rem);}
+.route--water .mock-editor{min-width:0;}
+.route--water .mock-editor .ed-top > div{min-width:0;}
+.route--water .mock-editor .ed-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.route--water .mock-editor .ed-toolbar{overflow:hidden;}
+/* The phase is about the table, so the settings panel steps aside. */
+.route--water .mock-editor:has(table[data-pricing]){grid-template-columns:44px minmax(0,1fr);}
+.route--water .mock-editor:has(table[data-pricing]) .ed-panel{display:none;}
+
+/* ---------- the opening summary ---------- */
+.meta-block .mb-intro{
+  grid-column:1 / -1;margin:0;max-width:62ch;
+  font-size:clamp(1.125rem,1.4vw,1.3rem);line-height:1.55;color:var(--fg);
+}
+
+/* ---------- 02: where building a proposal broke down ---------- */
+.ph-plat:has(> .wv-flow){display:flex;flex-direction:column;gap:1.25rem;}
+.wv-flow li .ph-k{color:var(--ink-2);}
+.wv-flow li.is-gap .ph-k{color:#9a3b1f;}
+.wv-flow li.is-back h3,.wv-flow li.is-back .ph-k{color:var(--ac);}
+.wv-flow li.is-back .ph-k{font-size:1rem;}
+.wv-flow + .ph-cap{padding-top:1rem;border-top:1px solid var(--frame-line);font-size:.875rem;}
+
+/* ---------- 03: what each phase was built on ---------- */
+.ph-plat:has(> .wv-deps){padding:0;}
+.wv-deps{list-style:none;margin:0;padding:0;}
+.wv-deps li{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1rem;align-items:start;padding:1.25rem clamp(1.25rem,2.6vw,2.25rem);}
+.wv-deps li + li{border-top:1px solid var(--frame-line);}
+.wv-deps .ph-k{padding-top:.45rem;}
+.wv-chips{display:flex;flex-wrap:wrap;gap:.5rem;}
+.wv-chips span{
+  font-family:var(--serif);font-size:clamp(1.05rem,1.3vw,1.2rem);line-height:1.2;color:var(--fg);
+  padding:.45rem .7rem;border:1px solid var(--frame-line);background:var(--bg);
+}
+.wv-deps li:last-child .wv-chips span{color:var(--ink-2);}
+.wv-deps + .ph-cap{padding:1rem clamp(1.25rem,2.6vw,2.25rem) 1.15rem;border-top:1px solid var(--frame-line);font-size:.875rem;}
+
+/* ---------- 05: one interaction model, behaviour per block ---------- */
+.ph-plat:has(> .wv-sys){padding:0;}
+.wv-sys-top{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem;margin:0;
+  padding:1.25rem clamp(1.25rem,2.6vw,2.25rem);border-bottom:1px solid var(--frame-line);
+  font-family:var(--serif);font-size:clamp(1.15rem,1.5vw,1.4rem);line-height:1.2;color:var(--fg);
+}
+.wv-sys-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));}
+.wv-sys-cols > div{padding:1.25rem clamp(1rem,1.8vw,1.5rem) 1.4rem;}
+.wv-sys-cols > div + div{border-left:1px solid var(--frame-line);}
+.route .wv-sys h3{font-size:clamp(1.15rem,1.4vw,1.35rem);line-height:1.15;color:var(--fg);margin:0 0 1rem;}
+.wv-sys-cols .ph-k{font-size:.6875rem;margin:0 0 .25rem;}
+.wv-sys-cols p:not(.ph-k){font-size:.9375rem;line-height:1.45;color:var(--fg-soft);margin:0 0 .9rem;}
+.wv-sys-cols p:last-child{margin-bottom:0;}
+
+/* ---------- 07: results, then what I'd change ---------- */
+.ph-metrics .ph-k{margin-bottom:.75rem;font-size:.6875rem;}
+.wv-reflect{margin-top:1.75rem;padding-top:1.25rem;border-top:1px solid var(--frame-line);}
+.wv-reflect .ph-k{margin-bottom:.5rem;font-size:.6875rem;}
+.wv-reflect p:last-child{font-size:1rem;line-height:1.55;color:var(--fg);margin:0;max-width:52ch;}
+
+/* ---------- 04: the paste illustration, inside Full story ---------- */
+.paste{margin:1.5rem 0 0;max-width:34rem;}
+.paste-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.75rem;}
+.paste-doc{display:flex;flex-direction:column;gap:.6rem;padding:.9rem 1rem;border:1px solid var(--frame-line);background:var(--tile);
+  transition:border-color .3s var(--ease-out),background-color .3s var(--ease-out);}
+.paste-doc.is-lost{border-color:#9a3b1f;background:#fbf3ef;}
+.ph-more-body .paste-body p{margin:0;font-size:.9375rem;line-height:1.45;color:var(--fg);}
+.ph-more-body .paste-body p + p{margin-top:.35rem;}
+.ph-more-body .paste-body .pd-h{font-weight:600;font-size:1.05rem;}
+.ph-more-body .paste-body .pd-plain{color:var(--ink-2);}
+.is-src .paste-body p{font-family:var(--serif);}
+.is-dst .paste-body p{font-family:var(--ui);}
+.paste-foot{display:flex;align-items:flex-start;gap:1rem;margin-top:.85rem;}
+.paste-tabs{display:flex;flex:none;}
+.paste-tabs button{
+  min-height:44px;padding:0 .85rem;cursor:pointer;font:500 .8125rem/1 var(--ui);
+  color:var(--fg);background:transparent;border:1px solid var(--fg);border-radius:0;
+}
+.paste-tabs button + button{border-left:0;}
+.paste-tabs button[aria-pressed="true"]{background:var(--fg);color:var(--bg);}
+.paste-tabs button:focus-visible{outline:2px solid var(--ac);outline-offset:2px;}
+.ph-more-body .sync-out{font-size:.9375rem;line-height:1.5;margin:0;}
+
+/* ---------- medium screens ---------- */
+@media (max-width:1100px){
+  .route--water{--boat:72px;--rt:40px;}
+  .wv-big .ph-head{grid-column:1 / span 5;}
+  .wv-big .ph-plat{grid-column:7 / -1;}
+  .wv-r.wv-big .ph-plat{grid-column:1 / span 6;}
+  .wv-r.wv-big .ph-head{grid-column:8 / -1;}
+  .wv-sys-cols{grid-template-columns:1fr;}
+  .wv-sys-cols > div + div{border-left:0;border-top:1px solid var(--frame-line);}
+  /* The settings panel goes first; the block it sets stays. */
+  .route--water .mock-editor{grid-template-columns:44px minmax(0,1fr);}
+  .route--water .mock-editor .ed-panel{display:none;}
+  /* The column-type header and drag handles go; the prices stay whole. */
+  .route--water .ed-table .type,.route--water .ed-table .drag{display:none;}
+  .route--water .ed-table{font-size:.66rem;}
+  .route--water .ed-table td{padding:.38rem .3rem;}
+}
+
+/* ---------- phones and small tablets: one channel down the left ---------- */
+@media (max-width:899px){
+  .route--water{--boat:44px;--rt:22px;--d:8px;padding-top:9rem;}
+  .route--water .ph{align-items:start;}
+  .route--water .ph > *{grid-column:1;grid-row:auto;}
+  .route--water .ph-h{font-size:clamp(1.85rem,5.4vw,2.4rem);}
+  .route--water .ph-plat{margin-left:var(--lane);}
+  .route--water .wv-fork .ph-dead{grid-column:1;grid-row:auto;padding:calc(var(--boat) * 1.5 + 6px + var(--rt) * 2 + 2.5rem) 0 0 var(--lane);}
+  /* The screenshot crops in on its right half, where the Content panel is. */
+  .wv-crop{aspect-ratio:720 / 560;}
+  .wv-crop img{width:200%;margin-left:-100%;}
+  .wv-mark{left:62.6%;width:37.2%;top:18.6%;height:35%;}
+  .wv-note{right:auto;left:.6rem;top:auto;bottom:.6rem;}
+}
+@media (max-width:600px){
+  .route--water{--boat:40px;--rt:20px;}
+  .paste-pair{grid-template-columns:1fr;}
+  .paste-foot{flex-direction:column;}
+  .wv-deps li{grid-template-columns:1fr;gap:.6rem;}
+  .wv-deps .ph-k{padding-top:0;}
+  /* The editor crops in to its canvas: the rail, toolbar and settings
+     panel are chrome, and the block itself is the point. */
+  .route--water .mock-editor{grid-template-columns:minmax(0,1fr);}
+  .route--water .mock-editor .ed-rail,
+  .route--water .mock-editor .ed-actions,
+  .route--water .mock-editor .ed-toolbar{display:none;}
+  .route--water .mock-editor .ed-top,.route--water .mock-editor .ed-canvas{grid-column:1;}
+  .route--water .ph-plat:has(.mock-editor){padding:.5rem;}
+  .route--water .mock-editor .ed-canvas{padding:.5rem .4rem .75rem;}
+  .route--water .mock-editor .ed-page{padding:.6rem .45rem;}
+}
