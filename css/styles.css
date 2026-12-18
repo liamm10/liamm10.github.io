@@ -1906,11 +1906,11 @@ ul.bullets a:hover,
    further from its edge than the next card did - three separate case
    studies reading as one stacked block. The gap now clears the padding
    at every breakpoint, and is wide enough that each card reads as its
-   own feature rather than the next row of a list: 160px on a desktop,
-   104px on an iPad, 64px on a phone. */
-.work-grid{display:grid;gap:160px;}
-@media (max-width:1199px){.work-grid{gap:104px;}}   /* iPads in either orientation */
-@media (max-width:560px){.work-grid{gap:64px;}}
+   own feature rather than the next row of a list: 96px on a desktop,
+   64px on an iPad, 40px on a phone. */
+.work-grid{display:grid;gap:96px;}
+@media (max-width:1199px){.work-grid{gap:64px;}}   /* iPads in either orientation */
+@media (max-width:560px){.work-grid{gap:40px;}}
 
 .case-card{
   display:grid;
