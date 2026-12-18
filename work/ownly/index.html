@@ -28,8 +28,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/case-path.css?v=20261220d">
+<link rel="stylesheet" href="/css/case-water.css?v=20261220d">
+<link rel="stylesheet" href="/css/case-home.css?v=20261220d">
 <script>document.documentElement.classList.add('js');</script>
 <script src="/js/main.js" defer></script>
+<script src="/js/case-home.js?v=20261220d" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -135,8 +139,6 @@
   <div class="wrap col read-wide">
     <p class="eyebrow">Ownly, Sole Product Designer.</p>
     <h1 class="rw" data-rw-now>Building Ownly's home reservation product</h1>
-    <p class="lede">Two years designing the self-serve path to buying a new home: discovering, configuring, verifying, and reserving without a sales centre.</p>
-
     <div class="metrics" style="margin-top:2.1rem;margin-bottom:0;">
       <div class="metric"><span class="n">3</span><span class="l">Products shipped</span></div>
       <div class="metric"><span class="n">75→45%</span><span class="l">Verification drop-off, reservation starters</span></div>
@@ -147,160 +149,200 @@
 
 <section class="meta-block reveal">
   <div class="wrap">
+    <p class="mb-intro">Ownly lets people buy a new home online, without going through a builder's sales centre. For two years I was its only product designer, working on the three products that make that possible.</p>
     <div>
-      <h2 class="mb-h">What I owned</h2>
+      <h2 class="mb-h">What I led</h2>
       <ul class="bullets">
-        <li>Research and UX strategy across three products</li>
-        <li>Buyer-facing and builder-facing workflows</li>
-        <li>Flows, prototypes, usability testing, implementation support</li>
-        <li>Partnered with product, engineering, compliance, and builders</li>
+        <li>Research and UX strategy across the three products</li>
+        <li>Buyer and builder workflows</li>
+        <li>Flows, prototypes and usability testing</li>
+        <li>Support through implementation</li>
       </ul>
     </div>
     <div>
-      <h2 class="mb-h">Constraints</h2>
+      <h2 class="mb-h">Team and constraints</h2>
       <ul class="bullets">
+        <li>Worked with product, engineering, compliance and the builders</li>
         <li>The largest purchase most buyers will ever make</li>
-        <li>No salesperson present to absorb doubt</li>
+        <li>No salesperson there to answer questions</li>
         <li>Identity and financial checks, with compliance attached</li>
-        <li>Builders with genuinely different sales processes</li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- ============ ACT 1: THE CONSTRAINT ============ -->
-<section class="act constraint">
-  <div class="wrap col read-wide">
-    <h2 class="act-thesis">Sales centres close at six. People shopping for a house don't.</h2>
+<!-- ============ THE WALK-THROUGH ============
+     Seven rooms of one floor plan. The walker comes in the front door
+     above the first, walks through a doorway into each in turn as the
+     reader scrolls, pushes on a locked door at the bottom of 04 before
+     taking the open one beside it, and stops beside the results. js/case-home.js draws it. -->
+<div class="route route--water route--home" data-home>
 
-    <p>The opening was a self-serve journey that worked at any hour. The difficulty is that removing the salesperson also removes the person who handles doubt. Every reassurance a rep would have given in the room had to be designed into the interface instead, across three products: <strong>ReserveNow</strong> (hold a home online), <strong>Verified</strong> (prove you can actually buy it), and <strong>Build &amp; Price</strong> (configure it and see the number move).</p>
+<!-- 01 ============ CONTEXT ============ -->
+<section class="ph wv-l wv-big" id="phase-1" aria-labelledby="phase-1-t">
+  <div class="ph-head">
+    <p class="ph-label">01 / Context</p>
+    <h2 class="ph-h" id="phase-1-t">Buying a home without a sales centre</h2>
+    <p class="ph-lede">Sales centres close at six, and people shopping for a home don't stop then. Ownly let them find, price and hold a home online at any hour. With no salesperson there, the product had to answer the questions a rep usually would.</p>
   </div>
-
-  <div class="wrap">
-    <figure class="fig reveal">
-      <div class="fig-body">
-        <div class="mock">
-          <div class="listing-card">
-            <div class="thumb"></div>
-            <div class="details">
-              <span class="badge">Available now</span>
-              <div class="name">The Birchwood, Lot 14</div>
-              <div class="loc">Sage Meadows, Calgary · 2,140 sqft</div>
-              <div class="price-row">
-                <span class="price">$612,900</span>
-                <span class="mock-btn primary">Reserve for $500</span>
-              </div>
-            </div>
+  <figure class="ph-plat">
+    <div class="mock">
+      <div class="listing-card">
+        <div class="thumb"></div>
+        <div class="details">
+          <span class="badge">Available now</span>
+          <div class="name">The Birchwood, Lot 14</div>
+          <div class="loc">Sage Meadows, Calgary · 2,140 sqft</div>
+          <div class="price-row">
+            <span class="price">$612,900</span>
+            <span class="mock-btn primary">Reserve for $500</span>
           </div>
         </div>
       </div>
-    </figure>
-  </div>
-</section>
-
-<!-- ============ ACT 2: THE PIVOT ============ -->
-<section class="act pivot">
-  <div class="wrap col read-wide">
-    <h2 class="act-thesis">I'd spent weeks polishing the steps. The problem was when we asked.</h2>
-
-    <p>Verified asks buyers for identity and financial information, so I assumed the friction lived in those steps, and that's where nearly all my early effort went. Making each step feel low-stakes. Explaining why every field was needed. Cutting the number of screens.</p>
-
-    <p class="statement">We asked before buyers had committed to a home. Of the buyers who started a reservation, 75% stopped there.</p>
-
-    <p>So I made verification the step that follows reserving. A buyer picks a home, reserves it with a $500 deposit, and verification arrives as the step that completes the commitment they've just made. Same steps, same fields, asked once the buyer has already decided.</p>
-  </div>
-
-  <div class="wrap">
-    <figure class="fig reveal">
-      <div class="fig-body">
-        <div class="journey before">
-          <div class="jlabel">✕ Before: verification came first, and most buyers stopped there</div>
-          <div class="jsteps">
-            <div class="jstep"><span class="sn">01</span>Browse homes</div>
-            <div class="jstep"><span class="sn">02</span>Shortlist</div>
-            <div class="jstep"><span class="sn">03</span>Configure</div>
-            <div class="jstep buried drop" data-drop="75% stopped here"><span class="sn">04</span>Verify identity</div>
-            <div class="jstep buried"><span class="sn">05</span>Reserve the home</div>
-          </div>
-        </div>
-        <div class="journey after">
-          <div class="jlabel">✓ After: verification follows the reservation</div>
-          <div class="jsteps">
-            <div class="jstep"><span class="sn">01</span>Browse homes</div>
-            <div class="jstep"><span class="sn">02</span>Shortlist</div>
-            <div class="jstep"><span class="sn">03</span>Configure</div>
-            <div class="jstep"><span class="sn">04</span>Reserve the home</div>
-            <div class="jstep entry"><span class="sn">05</span>Verify identity</div>
-          </div>
-        </div>
-      </div>
-    </figure>
-  </div>
-
-  <div class="wrap col read-wide">
-    <p>Asked at the right moment, Verified did what it was built for and shifted the first builder conversation from qualification to confirmation. Builders stopped spending early calls working out whether someone could actually buy, and buyers arrived knowing they could.</p>
-  </div>
-</section>
-
-<!-- ============ ACT 3: THE IMPACT ============ -->
-<section class="act impact">
-  <div class="wrap col read-wide">
-    <h2 class="act-thesis">Ownly went from somewhere people browsed to somewhere they could actually buy.</h2>
-  </div>
-
-  <div class="wrap">
-    <div class="impact-grid reveal">
-      <div class="cell"><span class="n">3</span><span class="l">Products shipped end to end</span></div>
-      <div class="cell"><span class="n">24/7</span><span class="l">Reservations, outside sales-centre hours</span></div>
-      <div class="cell"><span class="n">75→45%</span><span class="l">Verification drop-off among buyers who started a reservation</span></div>
     </div>
-  </div>
+    <figcaption class="wv-cap">Illustration</figcaption>
+  </figure>
+</section>
 
-  <div class="wrap col read-wide">
-    <p>The three products shipped with builders including Shane Homes, Calbridge Homes, Logel Homes and Westcreek, each running a different sales process on the same platform. That variation was the real design constraint: a flow rigid enough to be trustworthy on the largest purchase of someone's life, and loose enough that four sales teams could recognise their own process inside it.</p>
-
-    <p>Measured across buyers who started a reservation, verification drop-off fell from 75% to 45%. It didn't go to zero, but far more buyers finished.</p>
-
-    <p>Build &amp; Price was the piece that changed buyer behaviour most visibly. Configuring a home used to mean a spreadsheet quote that came back days later; now the number moves as you choose. It reduced quoting delay to nothing, and buyers who configured a home converted at a noticeably higher rate than those who didn't.</p>
-  </div>
-
-  <div class="wrap">
-    <figure class="fig reveal">
-      <div class="fig-body">
-        <div class="mock">
-          <div class="mock-config" data-interactive data-base="613100" style="padding:1.4rem 1.5rem;">
-            <div class="mock-title" style="margin-bottom:1rem;">Build &amp; Price: The Birchwood</div>
-            <div class="option-group">
-              <div class="group-label">Elevation</div>
-              <div class="option-row selected" data-price="0"><span class="opt-name"><span class="radio"></span>Craftsman</span><span>+$0</span></div>
-              <div class="option-row" data-price="4200"><span class="opt-name"><span class="radio"></span>Modern Farmhouse</span><span>+$4,200</span></div>
-            </div>
-            <div class="option-group">
-              <div class="group-label">Flooring</div>
-              <div class="option-row selected" data-price="6800"><span class="opt-name"><span class="radio"></span>Engineered Oak</span><span>+$6,800</span></div>
-              <div class="option-row" data-price="1900"><span class="opt-name"><span class="radio"></span>Luxury Vinyl</span><span>+$1,900</span></div>
-            </div>
-            <div class="option-group">
-              <div class="group-label">Package</div>
-              <div class="option-row selected" data-price="9500"><span class="opt-name"><span class="radio"></span>Premium Appliance Package</span><span>+$9,500</span></div>
-              <div class="option-row" data-price="3400"><span class="opt-name"><span class="radio"></span>Standard Appliance Package</span><span>+$3,400</span></div>
-            </div>
-            <div class="price-total"><span class="label">Estimated total</span><span class="num">$629,400</span></div>
-            <p class="mock-hint">Try it: change an option and the price updates live</p>
-          </div>
-        </div>
+<!-- 02 ============ PRODUCTS ============ -->
+<section class="ph wv-split" id="phase-2" aria-labelledby="phase-2-t">
+  <div class="ph-head">
+    <p class="ph-label">02 / Products</p>
+    <h2 class="ph-h" id="phase-2-t">Designing for builders and buyers</h2>
+    <p class="ph-lede">Builders were Ownly's customers, and more than 4,000 homebuyers used what we built. I designed for both, across three products.</p>
+    <details class="ph-more">
+      <summary>Full story</summary>
+      <div class="ph-more-body">
+        <p>The products shipped with builders including Shane Homes, Calbridge Homes, Logel Homes and Westcreek, and each of them ran its sales process differently.</p>
+        <p>That shaped most decisions. The flow had to be firm enough that people would trust it with a home purchase, and flexible enough that each builder's sales team could recognise their own process in it.</p>
       </div>
-      <figcaption><span class="fig-live">Interactive</span></figcaption>
-    </figure>
+    </details>
   </div>
+  <figure class="ph-plat" aria-label="The three products">
+    <ol class="ph-rows wv-flow">
+      <li><p class="ph-k">01</p><div><h3>ReserveNow</h3><p>Hold a home online.</p></div></li>
+      <li><p class="ph-k">02</p><div><h3>Verified</h3><p>Show you're able to buy it.</p></div></li>
+      <li><p class="ph-k">03</p><div><h3>Build &amp; Price</h3><p>Configure the home and see the price change.</p></div></li>
+    </ol>
+    <figcaption class="ph-cap">The three products I designed</figcaption>
+  </figure>
+</section>
 
-  <div class="wrap col read-wide">
-    <h3>When you ask matters as much as what you ask</h3>
-    <div class="callout">
-      <p>I spent weeks making the verification steps easier before asking whether they came at the right moment. The steps were fine; the timing wasn't. Now I check where a step sits in the journey before polishing the step itself.</p>
-    </div>
+<!-- 03 ============ THE PROBLEM ============ -->
+<section class="ph wv-l" id="phase-3" aria-labelledby="phase-3-t">
+  <div class="ph-head">
+    <p class="ph-label">03 / Problem</p>
+    <h2 class="ph-h" id="phase-3-t">Where buyers were stopping</h2>
+    <p class="ph-lede">Verified asks for identity and financial information. It came before the reservation, and most buyers who reached it went no further.</p>
+  </div>
+  <figure class="ph-plat" aria-label="The reservation journey before the change">
+    <ol class="ph-rows wv-flow hm-steps">
+      <li><p class="ph-k">01</p><div><h3>Browse homes</h3></div></li>
+      <li><p class="ph-k">02</p><div><h3>Shortlist</h3></div></li>
+      <li><p class="ph-k">03</p><div><h3>Configure</h3></div></li>
+      <li class="is-gap"><p class="ph-k">04</p><div><h3>Verify identity</h3><p>75% of buyers who started a reservation stopped here.</p></div></li>
+      <li class="is-faint"><p class="ph-k">05</p><div><h3>Reserve the home</h3></div></li>
+    </ol>
+    <figcaption class="ph-cap">The reservation journey before the change</figcaption>
+  </figure>
+</section>
+
+<!-- 04 ============ THE LOCKED DOOR ============ -->
+<section class="ph wv-fork" id="phase-4" aria-labelledby="phase-4-t" data-locked>
+  <div class="ph-head">
+    <p class="ph-label">04 / Iteration</p>
+    <h2 class="ph-h" id="phase-4-t">Where my first fix fell short</h2>
+    <p class="ph-lede">I assumed the problem was in the verification steps themselves, so that's where I spent the next few weeks. Product data later showed the steps weren't the issue. The timing was.</p>
+    <details class="ph-more">
+      <summary>Full story</summary>
+      <div class="ph-more-body">
+        <p>I worked on making each step feel lower-stakes. I explained why every field was needed and cut the number of screens.</p>
+        <p>The data pointed somewhere else. Buyers were being asked for identity and financial information before they had committed to a home. It was a question of when we asked, not what we asked.</p>
+      </div>
+    </details>
   </div>
 </section>
+
+<!-- 05 ============ THE CHANGE ============ -->
+<section class="ph wv-l" id="phase-5" aria-labelledby="phase-5-t">
+  <div class="ph-head">
+    <p class="ph-label">05 / Solution</p>
+    <h2 class="ph-h" id="phase-5-t">Moving verification after the reservation</h2>
+    <p class="ph-lede">A buyer picks a home and holds it with a $500 deposit. Verification comes next, as the step that completes the reservation. The steps and fields didn't change, only where they sat.</p>
+  </div>
+  <figure class="ph-plat" aria-label="The reservation journey after the change">
+    <ol class="ph-rows wv-flow hm-steps">
+      <li><p class="ph-k">01</p><div><h3>Browse homes</h3></div></li>
+      <li><p class="ph-k">02</p><div><h3>Shortlist</h3></div></li>
+      <li><p class="ph-k">03</p><div><h3>Configure</h3></div></li>
+      <li class="is-back"><p class="ph-k">04</p><div><h3>Reserve the home</h3><p>Held with a $500 deposit.</p></div></li>
+      <li class="is-back"><p class="ph-k">05</p><div><h3>Verify identity</h3><p>Now the step that completes the reservation.</p></div></li>
+    </ol>
+    <figcaption class="ph-cap">The same steps in a new order</figcaption>
+  </figure>
+</section>
+
+<!-- 06 ============ BUILD & PRICE ============ -->
+<section class="ph wv-r wv-big" id="phase-6" aria-labelledby="phase-6-t">
+  <div class="ph-head">
+    <p class="ph-label">06 / Pricing</p>
+    <h2 class="ph-h" id="phase-6-t">Showing the price as buyers choose</h2>
+    <p class="ph-lede">Configuring a home used to mean waiting days for a spreadsheet quote. In Build &amp; Price the price updates with each choice, and the configurator went from 12 steps to 4.</p>
+    <details class="ph-more">
+      <summary>Full story</summary>
+      <div class="ph-more-body">
+        <p>Buyers who configured a home converted at a noticeably higher rate than those who didn't. I can't say how much of that was the configurator, since keener buyers may be more likely to configure in the first place.</p>
+      </div>
+    </details>
+  </div>
+  <figure class="ph-plat">
+    <div class="mock">
+      <div class="mock-config" data-interactive data-base="613100">
+        <div class="mock-title">Build &amp; Price: The Birchwood</div>
+        <div class="option-group">
+          <div class="group-label">Elevation</div>
+          <div class="option-row selected" data-price="0"><span class="opt-name"><span class="radio"></span>Craftsman</span><span>+$0</span></div>
+          <div class="option-row" data-price="4200"><span class="opt-name"><span class="radio"></span>Modern Farmhouse</span><span>+$4,200</span></div>
+        </div>
+        <div class="option-group">
+          <div class="group-label">Flooring</div>
+          <div class="option-row selected" data-price="6800"><span class="opt-name"><span class="radio"></span>Engineered Oak</span><span>+$6,800</span></div>
+          <div class="option-row" data-price="1900"><span class="opt-name"><span class="radio"></span>Luxury Vinyl</span><span>+$1,900</span></div>
+        </div>
+        <div class="option-group">
+          <div class="group-label">Package</div>
+          <div class="option-row selected" data-price="9500"><span class="opt-name"><span class="radio"></span>Premium Appliance Package</span><span>+$9,500</span></div>
+          <div class="option-row" data-price="3400"><span class="opt-name"><span class="radio"></span>Standard Appliance Package</span><span>+$3,400</span></div>
+        </div>
+        <div class="price-total"><span class="label">Estimated total</span><span class="num">$629,400</span></div>
+        <p class="mock-hint">Try it: change an option and the price updates</p>
+      </div>
+    </div>
+    <figcaption class="wv-cap">Illustration</figcaption>
+  </figure>
+</section>
+
+<!-- 07 ============ OUTCOMES ============ -->
+<section class="ph wv-l" id="phase-7" aria-labelledby="phase-7-t">
+  <div class="ph-head">
+    <p class="ph-label">07 / Outcomes</p>
+    <h2 class="ph-h" id="phase-7-t">Outcomes and what I learned</h2>
+    <p class="ph-lede">Far more buyers finished once verification came after the reservation, though drop-off didn't go to zero. It also changed the builder's first call with a buyer, from checking whether they could buy to confirming it.</p>
+  </div>
+  <figure class="ph-plat" aria-label="Results, and looking back">
+    <ul class="ph-metrics hm-metrics">
+      <li><span class="ph-n">75→45%</span><h3>Verification drop-off among buyers who started a reservation</h3></li>
+      <li><span class="ph-n">3</span><h3>Products shipped end to end</h3></li>
+      <li><span class="ph-n">24/7</span><h3>Reservations, outside sales-centre hours</h3></li>
+    </ul>
+    <div class="wv-reflect">
+      <p class="ph-k">Looking back</p>
+      <p>I spent weeks improving the verification steps before asking whether they came at the right time. Now I look at where a step sits in the journey before I work on the step itself.</p>
+    </div>
+  </figure>
+</section>
+
+</div>
 
 <section class="next">
   <div class="wrap">

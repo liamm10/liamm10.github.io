@@ -1,0 +1,56 @@
+/* =========================================================
+   CASE STUDY WALK-THROUGH
+   The floor-plan version of the journey. It shares the phases, type
+   and platforms of css/case-path.css and the side-by-side compositions
+   of css/case-water.css (.wv-l, .wv-r, .wv-split, .wv-fork), so all
+   three case studies read the same way. js/case-home.js draws the
+   rooms, doorways, the dead-end hallway and the walker.
+   ========================================================= */
+
+.route--home{
+  --boat:84px;         /* the walker's scale; doorways and turns scale from it */
+  --rt:46px;           /* radius of the turn in the dead-end hallway */
+  --d:12px;            /* platform depth */
+}
+.route.has-home .ph-plat{background:none;border-color:transparent;}
+.j-home g,.j-home path{transition:opacity .5s var(--ease-out);}
+.j-home .j-off{opacity:0;}
+
+/* ---------- the product mocks, sat on their platforms ---------- */
+.route--home .ph-plat:has(> .mock){padding:clamp(.9rem,1.6vw,1.4rem);}
+.route--home .ph-plat > .mock{margin:0;}
+.route--home .mock-config{padding:1.4rem 1.5rem;}
+.route--home .mock-config .mock-title{margin-bottom:1rem;}
+/* The mocks' own 400px minimum would make them scroll inside a narrow column. */
+.route--home .listing-card,.route--home .mock-config{min-width:0;}
+
+/* ---------- 03 and 05: the reservation journey ---------- */
+.hm-steps li{padding:.9rem 0;}
+.route .hm-steps h3{font-size:1.3rem;margin:0;}
+.route .hm-steps h3 + p{margin-top:.3rem;}
+.route .hm-steps li.is-back .ph-k{font-size:.8125rem;}
+.hm-steps li.is-gap h3{color:#9a3b1f;}
+.hm-steps li.is-faint h3,.hm-steps li.is-faint .ph-k{color:var(--ink-3);}
+
+/* ---------- 07: the main result, then the other two ---------- */
+.hm-metrics li:first-child{grid-column:1 / -1;padding:0 0 1.25rem;border-bottom:1px solid var(--frame-line);}
+.hm-metrics li:nth-child(2){padding-left:0;border-left:0;}
+.hm-metrics li:nth-child(n+2){padding-top:1.25rem;}
+.route .hm-metrics h3{font-size:1rem;line-height:1.35;}
+.route .hm-metrics li:first-child h3{max-width:30ch;}
+
+@media (max-width:1100px){
+  .route--home{--boat:72px;--rt:40px;}
+}
+@media (max-width:899px){
+  .route--home{--boat:44px;--rt:22px;--d:8px;}
+  .hm-metrics li:first-child{border-bottom:0;}
+}
+@media (max-width:600px){
+  .route--home{--boat:40px;--rt:20px;}
+  .route--home .ph-plat:has(> .mock){padding:.5rem;}
+  .route--home .mock-config{padding:.9rem .8rem;}
+  .route--home .mock-config .mock-title,.route--home .option-row{font-size:.875rem;}
+  .route--home .option-row{padding-left:.5rem;padding-right:.5rem;}
+  .route--home .listing-card{flex-direction:column;}
+}
