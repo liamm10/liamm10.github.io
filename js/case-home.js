@@ -4,7 +4,8 @@
    scrolls, room by room through one floor plan. Each phase is a room:
    its walls appear as the reader arrives, and a door in its top wall,
    shut until the walker reaches it, is where the walker comes in. The walker enters by the front
-   door above the first room and stops on a rug beside the results.
+   door above the first room and ends the walk in bed, below the
+   results: it gets in, lies back on the pillow and the blanket goes over.
    A phase marked [data-locked] ends at two shut doors side by side:
    the walker tries the locked one first and pushes on it while the
    reader scrolls, then steps round to the other, which opens as it
@@ -44,7 +45,9 @@
   var C={
     pTop:'#ECEBE6', pLine:'#C7C5BE', pFace:'#CDCBC4',
     wTop:'#E4E2DB', wFace:'#C5C3BC', swing:'#BEBCB4', leafTop:'#D6D2C9', leafFace:'#B3AEA4',
-    mat:'#DDD3C6', matLine:'#C6BAA9', rug:'#EBE1D7', rugLine:'#D3C4B5',
+    mat:'#DDD3C6', matLine:'#C6BAA9',
+    bedTop:'#D7CBBC', bedFace:'#B9A994', sheet:'#F6F3EE', pillow:'#FCFBF8', pillowLine:'#DDD5C9',
+    blanketTop:'#D9C7B2', blanketFace:'#BDA88F', fold:'#EADFD1',
     shut:'#B5714F', print:'#9F9C94'
   };
 
@@ -64,7 +67,7 @@
 
   var svg=el('svg',{'class':'j-road j-home','aria-hidden':'true',focusable:'false'});
   var gPFace=el('g',{},svg), gPTop=el('g',{},svg), gFloor=el('g',{},svg), gTrail=el('g',{},svg),
-      gWalls=el('g',{},svg), gWalker=el('g',{},svg);
+      gWalls=el('g',{},svg), gWalker=el('g',{},svg), gCover=el('g',{'class':'j-cover'},svg);
   root.insertBefore(svg,root.firstChild);
   root.classList.add('has-home');
 
@@ -78,7 +81,13 @@
       arc:el('path',{'class':'j-off',fill:'none',stroke:C.swing,'stroke-width':'1','stroke-linecap':'round'},gFloor)};
   });
   var mat=el('rect',{'class':'j-off',fill:C.mat},gFloor), matIn=el('rect',{'class':'j-off',fill:'none',stroke:C.matLine},gFloor);
-  var rug=el('rect',{'class':'j-off',fill:C.rug},gFloor), rugIn=el('rect',{'class':'j-off',fill:'none',stroke:C.rugLine},gFloor);
+  /* The bed at the end: a frame, the sheet, a pillow, and a blanket drawn
+     over the walker once it's lying down. */
+  var bed={face:el('rect',{'class':'j-off',fill:C.bedFace},gFloor),top:el('rect',{'class':'j-off',fill:C.bedTop},gFloor),
+    sheet:el('rect',{'class':'j-off',fill:C.sheet},gFloor),
+    pillow:el('rect',{'class':'j-off',fill:C.pillow,stroke:C.pillowLine,'stroke-width':'1'},gFloor),
+    bFace:el('rect',{'class':'j-off',fill:C.blanketFace},gCover),bTop:el('rect',{'class':'j-off',fill:C.blanketTop},gCover),
+    fold:el('rect',{'class':'j-off',fill:C.fold},gCover)};
   /* The locked door: a leaf shut in its doorway, which gives a little
      when the walker pushes on it. */
   var lockFace=el('path',{'class':'j-off',fill:'#A4664A'},gWalls), lockTop=el('path',{'class':'j-off',fill:'#C98A6A'},gWalls);
@@ -195,8 +204,13 @@
     var padX=wide?Math.min(56,Math.max(8,cl*.6)):Math.max(5,Math.min(12,cl-6));
     var xL=cl-padX, xR=cl+cw+padX;
     var wallY=tops.map(function(t,i){return i?(bots[i-1]+t)/2:t-Math.min(B*1.5,t*.42);});
-    var lb=box(stops[lastI].plat||stops[lastI].head), endY=lb.y+lb.h*.5;
-    var floorY=bots[lastI]+Math.max(B*.7,24);
+    /* The bed sits below the last room's content, long side to the
+       walker, clear of the outer walls; the pillow is at the end nearer
+       the wall. The room's end wall runs below it. */
+    var bL=B*1.05, bW=B*.66, bY=bots[lastI]+B*1.15;
+    var bX=Math.max(xL+T+bL/2+B*.25,Math.min(xR-T-bL/2-B*.25,lanes[lastI]));
+    var bA=bX<cl+cw/2?1:-1;          /* lying, the walker faces this way along the bed */
+    var floorY=bY+bW/2+B*.5;
 
     /* The route: down each lane, then one long diagonal across the gap
        to the next lane. The whole route is eased afterwards, so the
@@ -229,7 +243,7 @@
         hinge.push(x0<x?1:-1);           /* the door folds back away from the side the walker comes from */
       }
       anchors.push({p:[x,top],f:top});
-      to([[x,i===lastI?endY:bots[i]]]);
+      to([[x,bots[i]]]);
       if(s.plat){
         var pb=box(s.plat);
         setRect(s.slab.top,pb.x+.5,pb.y+.5,pb.w-1,pb.h-1);
@@ -238,7 +252,10 @@
       }
       if(s.head){watch(s.head,box(s.head).y-vh*LEAD);}
     });
-    anchors.push({p:cur.slice(),f:endY});
+    /* Beside the bed, then into it. */
+    var bedSide=[bX,bY-bW/2-B*.3];
+    to([bedSide,[bX-bA*B*.05,bY]]);
+    anchors.push({p:cur.slice(),f:bY});
 
     /* The whole route is resampled and eased with a wide moving average,
        as the boat's is, so no turn keeps a corner. Where the walker stops
@@ -285,10 +302,25 @@
     setRect(mat,S[0]-mw/2,S[1]-mh/2,mw,mh);
     setRect(matIn,S[0]-mw/2+3,S[1]-mh/2+3,mw-6,mh-6);
     rooms[0].extra=(rooms[0].extra||[]).concat([mat,matIn]);
-    var rw=B*1.15, rh=B*.8;
-    setRect(rug,cur[0]-rw/2,cur[1]-rh/2,rw,rh);
-    setRect(rugIn,cur[0]-rw/2+4,cur[1]-rh/2+4,rw-8,rh-8);
-    if(stops[lastI].slab) stops[lastI].slab.extra=[rug,rugIn];
+    /* The bed, drawn like the platforms: a top raised by bh over the face
+       below it. The blanket runs from just under the walker's shoulders
+       to the foot of the bed. */
+    var fr=B*.05, bh=Math.max(3,B*.08), bt=Math.max(2,B*.04);
+    var x0=bX-bL/2-fr, y0=bY-bW/2-fr;
+    setRect(bed.top,x0,y0-bh,bL+fr*2,bW+fr*2);
+    setRect(bed.face,x0,y0-bh+bW+fr*2,bL+fr*2,bh);
+    setRect(bed.sheet,bX-bL/2,bY-bW/2-bh,bL,bW);
+    var pw=B*.2, ph=bW*.74, pxl=bA>0?bX-bL/2+B*.04:bX+bL/2-B*.04-pw;
+    setRect(bed.pillow,pxl,bY-ph/2-bh,pw,ph);
+    bed.pillow.setAttribute('rx',f(B*.04));
+    var ka=bX-bA*B*.27, kb=bX+bA*(bL/2+fr*.5), kl=Math.min(ka,kb), kw=Math.abs(kb-ka), ky=bY-bW/2-fr*.6-bh-bt;
+    setRect(bed.bTop,kl,ky,kw,bW+fr*1.2);
+    setRect(bed.bFace,kl,ky+bW+fr*1.2,kw,bt+bh*.6);
+    var fw=B*.07;
+    setRect(bed.fold,bA>0?kl:kl+kw-fw,ky,fw,bW+fr*1.2);
+    var bedEls=[bed.face,bed.top,bed.sheet,bed.pillow,bed.bFace,bed.bTop,bed.fold];
+    if(stops[lastI].slab) stops[lastI].slab.extra=bedEls;
+    else rooms[lastI].extra=rooms[lastI].extra.concat(bedEls);
 
     var cum=[0];
     for(var k=1;k<pts.length;k++){
@@ -342,6 +374,9 @@
       d.L1=Math.max(d.L0+1,d.L1);
     });
 
+    /* Getting into bed takes the last stretch of the route. */
+    var bedL0=Math.min(cum[nearest(bedSide,Math.max(0,apexK))],cum[cum.length-1]-1);
+
     root.classList.toggle('is-live',!still);
     items.forEach(function(it){
       it.on=still||(it.room?it.room.on:it.el.classList.contains('is-in'));
@@ -350,7 +385,8 @@
     });
     var first=!geo;
     geo={B:B,still:still,pts:pts,cum:cum,total:cum[cum.length-1],keys:keys,items:items,
-      hold:hold,pushL:apexK>=0?cum[apexK]:-1,lock:lock?{a:lock.x-lock.w/2,b:lock.x+lock.w/2,y:lock.y,T:T,H:H}:null};
+      hold:hold,pushL:apexK>=0?cum[apexK]:-1,lock:lock?{a:lock.x-lock.w/2,b:lock.x+lock.w/2,y:lock.y,T:T,H:H}:null,
+      bed:{L0:bedL0,ang:bA>0?0:Math.PI,h:bh+bt*.3}};
     drawLock(0);
     gTrail.style.display=still?'none':'';
     steps.length=0;
@@ -410,13 +446,23 @@
   var pose={x:0,y:0,a:0};
   function drawWalker(L){
     var g=geo, U=g.B*1.1, p=at(L);
-    var a=g.still||ang===null?heading(L):ang, co=Math.cos(a), si=Math.sin(a);
+    var a=g.still||ang===null?heading(L):ang;
+    /* At the bed it turns to lie along it, then lies back: the figure
+       tips over on its feet until its back is on the sheet, head on the
+       pillow behind it. */
+    var lie=g.still?1:Math.max(0,Math.min(1,(L-g.bed.L0)/(g.total-g.bed.L0)));
+    lie=lie*lie*(3-2*lie);
+    if(lie>0){var dA=g.bed.ang-a;dA=Math.atan2(Math.sin(dA),Math.cos(dA));a+=dA*Math.min(1,lie*1.6);}
+    /* It turns and steps in first, and only lies back once it's over the sheet. */
+    var tip=Math.max(0,Math.min(1,(lie-.35)/.65));tip=tip*tip*(3-2*tip);
+    var co=Math.cos(a), si=Math.sin(a), tc=Math.cos(tip*Math.PI/2), ts=Math.sin(tip*Math.PI/2);
     var ln=g.still?0:lean, ox=p[0]+co*ln*U*.03, oy=p[1]+si*ln*U*.03;   /* leans into a push */
     pose.x=ox;pose.y=oy;pose.a=a;
-    var amp=g.still?0:gait, sw=Math.sin(phi), bob=Math.abs(sw)*.01*amp;
+    var amp=g.still?0:gait*(1-lie), sw=Math.sin(phi), bob=Math.abs(sw)*.01*amp;
     function P(q,z,dx,dy,lift){
-      var x=(q[0]+(dx||0))*U, y=(q[1]+(dy||0))*U;
-      return [ox+x*co-y*si,oy+x*si+y*co,(z+(lift===false?0:bob))*U*ZS];
+      var x=(q[0]+(dx||0))*U, y=(q[1]+(dy||0))*U, zz=(z+(lift===false?0:bob))*U;
+      var xr=x*tc-zz*ts, zr=x*ts+zz*tc+U*.1*ts;
+      return [ox+xr*co-y*si,oy+xr*si+y*co,zr*ZS+tip*g.bed.h];
     }
     function scr(v){return [v[0],v[1]-v[2]];}
     var list=[];
@@ -462,6 +508,9 @@
       e.setAttribute('d',q.d);e.setAttribute('fill',q.fill);e.setAttribute('stroke',q.fill);e.setAttribute('stroke-width',f(U*.03));
     });
     shadow.setAttribute('d',poly(ring(.11,.2,0,0,10).map(function(q){var v=P(q,0,0,0,false);return [v[0]+U*.04,v[1]+U*.06];})));
+    shadow.setAttribute('opacity',(.08*(1-lie)).toFixed(3));
+    var cv=Math.max(0,Math.min(1,(tip-.6)/.4));
+    gCover.setAttribute('opacity',(cv*cv*(3-2*cv)).toFixed(3));
   }
 
   /* ---------- footprints ----------

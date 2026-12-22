@@ -4,7 +4,7 @@
    and platforms of css/case-path.css and the side-by-side compositions
    of css/case-water.css (.wv-l, .wv-r, .wv-split, .wv-fork), so all
    three case studies read the same way. js/case-home.js draws the
-   rooms, doorways, the dead-end hallway and the walker.
+   rooms, doors, the locked door, the bed at the end and the walker.
    ========================================================= */
 
 .route--home{
@@ -15,6 +15,11 @@
 .route.has-home .ph-plat{background:none;border-color:transparent;}
 .j-home g,.j-home path{transition:opacity .5s var(--ease-out);}
 .j-home .j-off{opacity:0;}
+/* The blanket follows the walker as it lies down, so it doesn't fade on
+   its own timer. */
+.j-home .j-cover{transition:none;}
+/* Room under the last phase's content for the bed. */
+.route--home.has-home .ph:last-of-type{padding-bottom:calc(var(--boat) * 2.3);}
 
 /* ---------- the product mocks, sat on their platforms ---------- */
 .route--home .ph-plat:has(> .mock){padding:clamp(.9rem,1.6vw,1.4rem);}
