@@ -2248,3 +2248,6 @@ h1,h2,h3,.statement{
 .staged-hero .eyebrow{color:var(--fg-faint);}
 .staged-hero .metric .n{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4vw,3rem);letter-spacing:-0.015em;color:var(--fg);}
 .staged-hero .metric .l{color:var(--fg-faint);}
+
+/* Real product screens on the homepage cards */
+.mock-shot{display:block;width:100%;height:auto;}

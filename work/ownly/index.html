@@ -28,9 +28,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/css/styles.css">
-<link rel="stylesheet" href="/css/case-path.css?v=20261220e">
-<link rel="stylesheet" href="/css/case-water.css?v=20261220e">
-<link rel="stylesheet" href="/css/case-home.css?v=20261220e">
+<link rel="stylesheet" href="/css/case-path.css?v=20261222e">
+<link rel="stylesheet" href="/css/case-water.css?v=20261222e">
+<link rel="stylesheet" href="/css/case-home.css?v=20261222e">
 <script>document.documentElement.classList.add('js');</script>
 <script src="/js/main.js" defer></script>
 <script src="/js/case-home.js?v=20261220e" defer></script>
@@ -187,21 +187,8 @@
     <p class="ph-lede">Sales centres close at six, and people shopping for a home don't stop then. Ownly let them find, price and hold a home online at any hour. With no salesperson there, the product had to answer the questions a rep usually would.</p>
   </div>
   <figure class="ph-plat">
-    <div class="mock">
-      <div class="listing-card">
-        <div class="thumb"></div>
-        <div class="details">
-          <span class="badge">Available now</span>
-          <div class="name">The Birchwood, Lot 14</div>
-          <div class="loc">Sage Meadows, Calgary · 2,140 sqft</div>
-          <div class="price-row">
-            <span class="price">$612,900</span>
-            <span class="mock-btn primary">Reserve for $500</span>
-          </div>
-        </div>
-      </div>
-    </div>
-    <figcaption class="wv-cap">Illustration</figcaption>
+    <img class="shot shot--phone" src="/assets/images/ownly-reserve-deposit.png" width="336" height="728" loading="lazy" decoding="async" alt="ReserveNow on a phone. Verify and Sign are complete, and the last step asks the buyer to place a deposit on their new home.">
+    <figcaption class="shot-cap">ReserveNow on a phone, simplified from the full flow</figcaption>
   </figure>
 </section>
 
@@ -219,7 +206,8 @@
       </div>
     </details>
   </div>
-  <figure class="ph-plat" aria-label="The three products">
+  <figure class="ph-plat" aria-label="The three products, and the builder's view of a buyer">
+    <img class="shot" src="/assets/images/ownly-customer-journey.png" width="1073" height="826" loading="lazy" decoding="async" alt="The builder dashboard: one buyer's reservations on three homes, each showing progress from saved to confirmed, signed and deposit.">
     <ol class="ph-rows wv-flow">
       <li><p class="ph-k">01</p><div><h3>ReserveNow</h3><p>Hold a home online.</p></div></li>
       <li><p class="ph-k">02</p><div><h3>Verified</h3><p>Show you're able to buy it.</p></div></li>
@@ -234,9 +222,11 @@
   <div class="ph-head">
     <p class="ph-label">03 / Problem</p>
     <h2 class="ph-h" id="phase-3-t">Where buyers were stopping</h2>
-    <p class="ph-lede">Verified asks for identity and financial information. It came before the reservation, and most buyers who reached it went no further.</p>
+    <p class="ph-lede">We asked buyers to verify their documents too early, before Ownly had given them anything of value. Most who reached that step went no further.</p>
   </div>
   <figure class="ph-plat" aria-label="The reservation journey before the change">
+    <img class="shot" src="/assets/images/ownly-before-cart.png" width="786" height="488" loading="lazy" decoding="async" alt="Two phones from before the change. In the cart, a banner asks the buyer to verify their identity and pre-approval above the home they picked. The next screen asks for an official photo ID.">
+    <p class="shot-cap">Before: the cart asked buyers to verify first</p>
     <ol class="ph-rows wv-flow hm-steps">
       <li><p class="ph-k">01</p><div><h3>Browse homes</h3></div></li>
       <li><p class="ph-k">02</p><div><h3>Shortlist</h3></div></li>
@@ -254,11 +244,15 @@
     <p class="ph-label">04 / Iteration</p>
     <h2 class="ph-h" id="phase-4-t">Where my first fix fell short</h2>
     <p class="ph-lede">I assumed the problem was in the verification steps themselves, so that's where I spent the next few weeks. Product data later showed the steps weren't the issue. The timing was.</p>
+    <div class="ph-shot">
+      <img class="shot" src="/assets/images/ownly-before-browse.png" width="1126" height="750" loading="lazy" decoding="async" alt="Ownly on a laptop before the change. A Get Verified Now banner sits above the list of communities to choose from.">
+      <p class="shot-cap">Before: asked to verify while still choosing a community</p>
+    </div>
     <details class="ph-more">
       <summary>Full story</summary>
       <div class="ph-more-body">
         <p>I worked on making each step feel lower-stakes. I explained why every field was needed and cut the number of screens.</p>
-        <p>The data pointed somewhere else. Buyers were being asked for identity and financial information before they had committed to a home. It was a question of when we asked, not what we asked.</p>
+        <p>The data pointed somewhere else. Buyers were being asked for identity and financial documents before they had got any value from Ownly or committed to a home. It was a question of when we asked, not what we asked.</p>
       </div>
     </details>
   </div>

@@ -286,3 +286,29 @@
   #phase-1 .mock-table th:nth-child(2),#phase-1 .mock-table td:nth-child(2){display:none;}
   #phase-1 .mock-main{padding:1.1rem;}
 }
+
+/* ---------- Product screens ---------- */
+.shot{display:block;width:100%;height:auto;border:1px solid var(--frame-line);background:#fff;}
+.shot--phone{width:min(100%,240px);margin-inline:auto;border-radius:34px;}
+.shot-cap{font-family:var(--mono);font-size:.6875rem;text-transform:uppercase;letter-spacing:.02em;color:var(--ink-2);margin-top:.75rem;}
+.ph-plat:has(> .shot){padding:clamp(.9rem,1.6vw,1.4rem);}
+.ph-more .wv-sys{margin-top:1.25rem;}
+.ph-more .wv-sys-cols{grid-template-columns:1fr;}
+.ph-more .wv-sys-cols > div{padding-inline:0;}
+.ph-more .wv-sys-cols > div + div{border-left:0;border-top:1px solid var(--frame-line);}
+.ph-more .wv-sys-top{padding-inline:0;}
+.ph-more .wv-sys-cols > .is-pick{outline:0;box-shadow:none;background:none;border-inline:0;}
+.shot--small{max-width:22rem;}
+.ph-more .shot{margin-top:1.25rem;}
+.ph-more .ph-more-body .shot-cap{font-size:.6875rem;line-height:1.5;color:var(--ink-2);margin:.75rem 0 1.25rem;}
+
+/* A customer quote shown beside the section text */
+.route .ph-quote{margin:1.5rem 0 0;padding:0 0 0 1.25rem;background:none;border:0;border-left:2px solid var(--frame-line);border-radius:0;font-family:var(--serif);font-style:normal;font-size:1.15rem;line-height:1.45;color:var(--fg);max-width:34ch;}
+.route .ph-quote cite{display:block;margin-top:.6rem;font-family:var(--mono);font-style:normal;font-size:.72rem;color:var(--ink-2);}
+/* Looking back, under the results */
+.ph-reflect{margin-top:1.75rem;padding-top:1.25rem;border-top:1px solid var(--frame-line);}
+.ph-reflect .ph-k{margin-bottom:.5rem;font-size:.6875rem;}
+.ph-reflect p:last-child{font-size:1rem;line-height:1.55;color:var(--fg);margin:0;max-width:56ch;}
+/* A screen shown under the section text, when the section has no figure */
+.ph-shot{margin-top:1.75rem;}
+.ph-plat > .shot + .shot-cap{margin-bottom:.5rem;}

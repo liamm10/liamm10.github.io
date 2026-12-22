@@ -52,16 +52,6 @@
 }
 /* Cropped to x 540-1440, y 0-640 of the 1440 x 1024 screenshot. */
 .wv-crop img{display:block;width:160%;max-width:none;height:auto;margin-left:-60%;}
-/* The Content panel: x 1171-1440, y 104-300. */
-.wv-mark{
-  position:absolute;left:70.1%;top:16.25%;width:29.9%;height:30.6%;
-  border:1.5px solid var(--ac);pointer-events:none;
-}
-.wv-note{
-  position:absolute;right:.4rem;top:calc(46.85% + .5rem);
-  font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.01em;
-  color:var(--ac);background:var(--bg);padding:.3rem .5rem;white-space:nowrap;
-}
 .wv-cap{
   font-family:var(--mono);font-size:.6875rem;text-transform:uppercase;letter-spacing:.02em;
   color:var(--ink-2);margin-top:.75rem;
@@ -178,8 +168,6 @@
   /* The screenshot crops in on its right half, where the Content panel is. */
   .wv-crop{aspect-ratio:720 / 560;}
   .wv-crop img{width:200%;margin-left:-100%;}
-  .wv-mark{left:62.6%;width:37.2%;top:18.6%;height:35%;}
-  .wv-note{right:auto;left:.6rem;top:auto;bottom:.6rem;}
 }
 @media (max-width:600px){
   .route--water{--boat:40px;--rt:20px;}

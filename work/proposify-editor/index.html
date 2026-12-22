@@ -28,8 +28,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/css/styles.css">
-<link rel="stylesheet" href="/css/case-path.css?v=20261219h">
-<link rel="stylesheet" href="/css/case-water.css?v=20261219h">
+<link rel="stylesheet" href="/css/case-path.css?v=20261222e">
+<link rel="stylesheet" href="/css/case-water.css?v=20261222e">
 <script>document.documentElement.classList.add('js');</script>
 <script src="/js/main.js" defer></script>
 <script src="/js/case-water.js?v=20261219h" defer></script>
@@ -187,10 +187,8 @@
   <figure class="ph-plat">
     <div class="wv-crop">
       <img src="/assets/images/editor-before.png" width="1440" height="1024" loading="lazy" decoding="async" alt="The proposal editor before the rebuild: an empty white page titled About Us, a formatting toolbar across the top, and a Content panel on the right offering only four blocks: Text, Image, Video and Table.">
-      <span class="wv-mark" aria-hidden="true"></span>
-      <span class="wv-note" aria-hidden="true">The whole block library</span>
     </div>
-    <figcaption class="wv-cap">V3 when I joined</figcaption>
+    <figcaption class="wv-cap">V3 when I joined. The whole block library was text, image, video and table.</figcaption>
   </figure>
 </section>
 
@@ -205,6 +203,8 @@
       <div class="ph-more-body">
         <p>Some of those accounts were the ones going back to V2. Each week I'd hear where they got stuck, work out what was causing it, scope a small fix with PM and engineering, ship it, and show it to the same people the next Thursday.</p>
         <p>Richer block interactions and a proper pricing table had been left out of the first release as too big. These sessions are what brought them back into the conversation: it's hard to set aside the same request from the same customers, week after week.</p>
+        <img class="shot" src="/assets/images/editor-v2.png" width="1126" height="642" loading="lazy" decoding="async" alt="The V2 editor: a portfolio page of image blocks with one selected, and an Image Properties panel on the right.">
+        <p class="shot-cap">V2, the editor people went back to</p>
       </div>
     </details>
   </div>
@@ -296,11 +296,9 @@
         <p>Image, video, shape, table and text blocks share one toolbar, a sections panel and undo. The other designers later carried these patterns into the design system.</p>
         <p>Copy behaviour is set per block. Text brings its spot styling and structure and takes everything else from the proposal it lands in. A pricing table brings its formulas and reconnects its variables. It was more work than one generic handler, and it's the version that shipped.</p>
         <p>Variables and custom fields are set up once and used across templates, so proposals fill themselves in. Their values lock once a proposal is sent, which made them safe to automate against.</p>
-      </div>
-    </details>
-  </div>
-  <figure class="ph-plat" aria-label="One interaction model, with behaviour that depends on the block">
-    <div class="wv-sys">
+        <img class="shot shot--small" src="/assets/images/editor-create-field.png" width="856" height="594" loading="lazy" decoding="async" alt="The Create a Custom Field window, with the name Start Date and the type Date Picker filled in.">
+        <p class="shot-cap">Creating a custom field</p>
+        <div class="wv-sys">
       <p class="wv-sys-top"><span class="ph-k">Every block</span>Select, move, set up and undo the same way</p>
       <div class="wv-sys-cols">
         <div><h3>Text</h3><p class="ph-k">Holds</p><p>Words, structure and any spot styling</p><p class="ph-k">Copies as</p><p>Its spot styling; the rest takes the new proposal's defaults</p></div>
@@ -308,6 +306,12 @@
         <div><h3>Variables &amp; custom fields</h3><p class="ph-k">Holds</p><p>Values created once, used in every template</p><p class="ph-k">On sending</p><p>Values lock</p></div>
       </div>
     </div>
+      </div>
+    </details>
+  </div>
+  <figure class="ph-plat">
+    <img class="shot" src="/assets/images/editor-custom-fields.png" width="690" height="450" loading="lazy" decoding="async" alt="The proposal editor with a text block selected. Typing a custom field name opens a searchable list of fields, such as Custom Name and Custom Country, at the cursor.">
+    <figcaption class="shot-cap">Adding a custom field inside a text block</figcaption>
   </figure>
 </section>
 
@@ -318,54 +322,9 @@
     <h2 class="ph-h" id="phase-6-t">Building the pricing table in steps</h2>
     <p class="ph-lede">We couldn't rewrite the editor, so the pricing table changed a piece at a time: in-canvas editing, recurring pricing, optional items, discounts and subtotals. Each change went back to the Thursday group the following week.</p>
   </div>
-  <figure class="ph-plat" aria-label="The pricing table in the editor, with an optional line item you can toggle">
-    <div class="mock">
-      <div class="mock-editor">
-        <div class="ed-rail"><i class="brand"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
-        <div class="ed-top">
-          <div>
-            <div class="ed-title">City of Toronto | New Public Installation Space 2025</div>
-            <div class="ed-meta"><span>Draft</span><span>Saved</span></div>
-          </div>
-          <div class="ed-actions"><span class="ed-bar w2"></span><span class="ed-bar w2"></span><span class="ed-share">Share</span><span class="ed-avatar"></span></div>
-        </div>
-        <div class="ed-toolbar">
-          <span class="ed-bar w3"></span><span class="sep"></span>
-          <span class="ed-bar w4"></span><span class="ed-bar w2"></span><span class="sep"></span>
-          <span class="ed-bar w1"></span><span class="ed-bar w1"></span><span class="ed-bar w1"></span><span class="sep"></span>
-          <span class="ed-bar w2"></span>
-        </div>
-        <div class="ed-canvas">
-          <div class="ed-section"><span class="name">Overview</span><span class="tools"><span class="ed-bar w1"></span><span class="ed-bar w1"></span><span class="ed-bar w1"></span></span></div>
-          <div class="ed-page">
-            <span class="ed-blocktools">&#9781; &#9723;</span>
-            <div class="ed-block">
-              <table class="ed-table" data-pricing data-discount="0.10">
-                <thead>
-                  <tr class="type"><th></th><th><em>Aa</em> Text</th><th><em>$</em> Currency</th><th><em>x</em> Multiplier</th><th><em>$</em> Subtotal</th></tr>
-                </thead>
-                <tbody>
-                  <tr class="head"><td class="drag"></td><td>Item Name</td><td class="num">Price</td><td class="num">Qty</td><td class="num">Subtotal</td></tr>
-                  <tr data-price="18000"><td class="drag">&#8942;&#8942;</td><td><strong>Implementation</strong><br><span style="color:#8a969c;">One-time</span></td><td class="num">$18,000</td><td class="num">1</td><td class="num">$18,000</td></tr>
-                  <tr data-price="2400"><td class="drag">&#8942;&#8942;</td><td><strong>Premium Support</strong><br><span style="color:#8a969c;">Recurring, annual</span></td><td class="num">$2,400</td><td class="num">1</td><td class="num">$2,400/yr</td></tr>
-                  <tr data-price="1200" data-optional><td class="drag">&#8942;&#8942;</td><td><span class="opt-toggle"></span><strong>Onsite Training</strong><br><span style="color:#8a969c;">Optional, click to add</span></td><td class="num">$1,200</td><td class="num line-qty">1</td><td class="num line-total">$1,200</td></tr>
-                </tbody>
-                <tfoot>
-                  <tr><td class="drag"></td><td colspan="3" class="num" style="color:#5f7883;font-weight:400;">After 10% discount</td><td class="num"><span class="subtotal-val">Subtotal $18,360</span></td></tr>
-                </tfoot>
-              </table>
-            </div>
-            <p class="mock-hint" style="margin-top:.8rem;">Try it: toggle the optional line item</p>
-          </div>
-        </div>
-        <div class="ed-panel">
-          <div class="ed-panel-title">Table Settings</div>
-          <div class="grp">Pricing</div>
-          <div class="field"><span>Decimals: 2</span><span>&#9662;</span></div>
-          <div class="row"><span>Table footer</span><span class="ed-toggle"></span></div>
-        </div>
-      </div>
-    </div>
+  <figure class="ph-plat">
+    <img class="shot" src="/assets/images/editor-row-menu.png" width="1520" height="1080" loading="lazy" decoding="async" alt="The row menu open on a pricing table, with options to insert, duplicate and delete rows, insert from the catalog, add a discount, set a billing frequency and make the row optional.">
+    <figcaption class="shot-cap">The row menu on a pricing table</figcaption>
   </figure>
 </section>
 
