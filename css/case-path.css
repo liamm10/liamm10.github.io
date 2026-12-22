@@ -312,3 +312,12 @@
 /* A screen shown under the section text, when the section has no figure */
 .ph-shot{margin-top:1.75rem;}
 .ph-plat > .shot + .shot-cap{margin-bottom:.5rem;}
+
+/* ---------- Other work at the same company, after the outcomes ---------- */
+.also{padding:clamp(3rem,7vw,5rem) 0;border-top:1px solid var(--edge);}
+.also-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1.25rem clamp(2rem,5vw,4rem);align-items:start;}
+.also .eyebrow{margin-bottom:.6rem;}
+.also h2{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.15;margin:0;max-width:16ch;}
+.also-body p{font-size:1.0625rem;line-height:1.6;color:var(--ink-2);margin:0;max-width:56ch;}
+.also-body p + p{margin-top:1rem;}
+@media (max-width:760px){.also-in{grid-template-columns:1fr;}.also h2{max-width:none;}}

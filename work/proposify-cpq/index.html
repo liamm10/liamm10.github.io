@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/css/styles.css?v=20261125d">
-<link rel="stylesheet" href="/css/case-path.css?v=20261222e">
+<link rel="stylesheet" href="/css/case-path.css?v=20261222g">
 <script>document.documentElement.classList.add('js');</script>
 <script src="/js/main.js?v=20261125" defer></script>
 <script src="/js/case-path.js?v=20261217n" defer></script>
@@ -187,8 +187,7 @@
     <details class="ph-more">
       <summary>Full story</summary>
       <div class="ph-more-body">
-        <p>In the v2 pricing library, reps still entered a lot of prices by hand, even though their price book already lived in a spreadsheet. So they worked around it. Some pasted screenshots of the price book into proposals. Others linked out to a Google Sheet.</p>
-        <p>Nobody downstream could tell which price was current. The same product went out at different prices across one sales team, with nothing in Proposify to keep them in line.</p>
+        <p>Their price book already lived in a spreadsheet, so other reps skipped the library and linked out to a Google Sheet.</p>
         <p>Using a saved price took work too. Reps opened the library, found the folder, ticked each fee, checked a second list and then added it to the table.</p>
         <img class="shot" src="/assets/images/library-before-steps.png" width="1017" height="786" loading="lazy" decoding="async" alt="The old Fee Library beside a pricing table, with arrows drawn on top to explain how ticked fees move into a second list and then into the table.">
         <p class="shot-cap">The old library needed arrows to explain it</p>
@@ -210,8 +209,7 @@
     <details class="ph-more">
       <summary>Full story</summary>
       <div class="ph-more-body">
-        <p>The original brief was a full CPQ: configuration, pricing, quoting, approvals and guided selling. About fifteen customer interviews, including four with super users at mid-market agencies, showed two different groups behind that brief.</p>
-        <p>A minority were large franchises that needed pricing logic set up for their industry. Most were agencies that needed one reliable catalog to quote from. Building franchise logic first would have made most customers wait for features they didn't need.</p>
+        <p>The original brief was a full CPQ: configuration, pricing, quoting, approvals and guided selling. Building franchise logic first would have made most customers wait for features they didn't need.</p>
       </div>
     </details>
   </div>
@@ -240,8 +238,7 @@
     <details class="ph-more">
       <summary>Full story</summary>
       <div class="ph-more-body">
-        <p>The brief was a full CPQ product: configuration, pricing, quoting, approvals and guided selling. Four sprints of interviews argued against building it that way. Reps weren't losing time to configuration logic; they were losing it to not trusting the price they started from. So Phase 1 narrowed to the Pricing Catalog, with the rest of CPQ to follow on top of it.</p>
-        <p>The PM and I co-led the CPQ roadmap. I brought the research case for narrowing Phase 1 to a pricing catalog, with the rest of CPQ lined up behind it as development resources came free.</p>
+        <p>Four sprints of interviews argued against building the whole brief at once. The PM and I co-led the CPQ roadmap, and I brought the research case for starting with the catalog. The rest would follow as development resources came free.</p>
         <p>Four principles the cut committed us to:</p>
         <ol class="ph-more-list">
           <li><strong>Start from what they already have.</strong> Reps' prices already lived in spreadsheets, so the catalog needed a way to bring them in. (Delivered in Phase 2 with CSV import.)</li>
@@ -276,10 +273,9 @@
     <details class="ph-more">
       <summary>Full story</summary>
       <div class="ph-more-body">
-        <p>I started out arguing for live, two-way sync between the catalog and customers' spreadsheets. It looked like the shortest path to one price list.</p>
-        <p>A feasibility spike with engineering showed the flaw. When both sides changed the same price, any resolution would silently overwrite one of them. That broke our own no-silent-automation principle, in a product where a wrong number ends up in a signed contract.</p>
+        <p>I spent two weeks arguing for sync. One customer put the risk plainly:</p>
         <blockquote>“We want the system to update prices, but only if we know when it happens. Surprises would erode our clients' trust.”<cite>Account Director, marketing agency</cite></blockquote>
-        <p>So I recommended cutting it. Phase 1 shipped a catalog that people maintain themselves, where every change is a deliberate move and conflicts can't happen. Phase 2 added CSV import, so reps could start from the spreadsheet they already had instead of retyping it.</p>
+        <p>Once the spike showed the flaw, I recommended cutting it. Phase 2 added CSV import instead, so reps could start from the spreadsheet they already had rather than retyping it.</p>
         <img class="shot" src="/assets/images/catalog-csv-import.png" width="1168" height="1024" loading="lazy" decoding="async" alt="The CSV upload window processing a file called Price_book.csv. A note says columns can be reviewed and mapped before importing.">
         <p class="shot-cap">CSV import, Phase 2</p>
       </div>
@@ -339,9 +335,9 @@
     <details class="ph-more">
       <summary>Full story</summary>
       <div class="ph-more-body">
-        <p><strong>Locked on send (Phase 1).</strong> Once a proposal is sent, its prices are fixed. The version a client signs is the version they received.</p>
-        <p><strong>Shared pricing tables (Phase 2).</strong> Teams save a pricing table once and reuse it across proposals. Only its owner, typically the sales manager, can edit it, so every proposal built from it carries the same prices.</p>
-        <p><strong>Price provenance (Phase 2, with the notifications team).</strong> Each line shows where its price came from and flags any override, so a reviewer can see when a proposal departs from the catalog.</p>
+        <p><strong>Locked on send.</strong> The version a client signs is the version they received.</p>
+        <p><strong>Shared pricing tables.</strong> Teams save a table once and reuse it across proposals. The owner is typically the sales manager.</p>
+        <p><strong>Price provenance.</strong> Built with the notifications team, so a reviewer can see when a proposal departs from the catalog.</p>
       </div>
     </details>
   </div>
