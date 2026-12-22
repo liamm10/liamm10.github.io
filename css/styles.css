@@ -1906,11 +1906,11 @@ ul.bullets a:hover,
    further from its edge than the next card did - three separate case
    studies reading as one stacked block. The gap now clears the padding
    at every breakpoint, and is wide enough that each card reads as its
-   own feature rather than the next row of a list: 96px on a desktop,
-   64px on an iPad, 40px on a phone. */
-.work-grid{display:grid;gap:96px;}
-@media (max-width:1199px){.work-grid{gap:64px;}}   /* iPads in either orientation */
-@media (max-width:560px){.work-grid{gap:40px;}}
+   own feature rather than the next row of a list: 72px on a desktop,
+   48px on an iPad, 32px on a phone. */
+.work-grid{display:grid;gap:72px;}
+@media (max-width:1199px){.work-grid{gap:48px;}}   /* iPads in either orientation */
+@media (max-width:560px){.work-grid{gap:32px;}}
 
 .case-card{
   display:grid;
@@ -2172,25 +2172,6 @@ h1,h2,h3,.statement{
   .timeline li{grid-template-columns:1fr;}
   .timeline .when,.timeline .role,.timeline p:not(.role){grid-column:1;grid-row:auto;}
   .timeline p:not(.role){margin-top:.4rem;}
-}
-
-/* ---------- OFF THE CLOCK ----------
-   The one dark band on the page: the lights go down for the part about
-   the records. A real photo and a real set, which no template has. */
-.offclock{
-  --bg:#151513;--fg:#f1efe9;--fg-soft:rgba(241,239,233,.74);--fg-faint:rgba(241,239,233,.54);
-  --edge:rgba(241,239,233,.14);--ac:#b9cbe6;--ac-line:rgba(185,203,230,.4);
-  background:var(--bg);color:var(--fg);border-bottom:0;
-}
-.offclock .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(2rem,6vw,5rem);align-items:center;}
-.offclock h2{font-size:clamp(1.8rem,4vw,2.9rem);line-height:1.08;max-width:16ch;}
-.offclock p{color:var(--fg-soft);font-size:1.05rem;line-height:1.6;max-width:50ch;margin-top:1.1rem;}
-.offclock .see-more{margin-top:1.6rem;}
-.sleeve{position:relative;max-width:380px;justify-self:center;width:100%;margin:0;}
-.sleeve img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 30%;border-radius:2px;filter:grayscale(1) contrast(1.05);}
-@media (max-width:760px){
-  .offclock .wrap{grid-template-columns:1fr;}
-  .sleeve{justify-self:start;max-width:300px;}
 }
 
 @media (max-width:620px){
