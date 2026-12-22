@@ -690,6 +690,10 @@ a.sc::after{
    ========================================================= */
 .chapter{position:relative;padding:clamp(3rem,8vw,5.5rem) 0;border-bottom:1px solid var(--edge);}
 .chapter:last-of-type{border-bottom:none;}
+/* A link to a section stops with its heading clear of the floating menu.
+   Narrow screens have less padding above the heading, so this makes up
+   the difference; on desktop it comes to nothing. */
+.chapter{scroll-margin-top:calc(5.5rem - clamp(3rem,8vw,5.5rem));}
 /* Section headers stack: headline, then body underneath. No numeral,
    no small explainer floating in a right-hand column. */
 .chapter-head{margin-bottom:clamp(2rem,5vw,3rem);}
@@ -978,6 +982,48 @@ figure.fig figcaption .fig-live{
   width:100%;
   height:100%;
   object-fit:cover;
+}
+
+/* ---------- ABOUT ----------
+   One left rail runs down the page: the portrait, then the section
+   headings and the info labels, with everything you read lined up to
+   the right of it. */
+.about{--rail:clamp(200px,24vw,300px);--rail-gap:clamp(2rem,5vw,4rem);}
+.about .section{border-bottom:none;padding:clamp(3.2rem,7vw,5rem) 0 0 !important;}
+.about .section:last-of-type{padding-bottom:clamp(3.2rem,7vw,5rem) !important;}
+.about-row{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);column-gap:var(--rail-gap);align-items:start;}
+.about-text{max-width:36rem;}
+.about-text > :last-child{margin-bottom:0 !important;}
+.about .portrait{margin:0;}
+.about h1{font-size:clamp(2.3rem,5vw,3.9rem);line-height:1.04;max-width:none;margin:0 0 clamp(1.4rem,2.6vw,2rem);}
+.about .about-row > h2{margin:0;line-height:1.2;}
+.about .about-outside h2{margin-bottom:.9rem;}
+.about-text a:not(.see-more),
+.chat-link{
+  color:var(--fg);text-decoration:none;
+  border-bottom:1px solid var(--ac-line);transition:color .2s ease,border-color .2s ease;
+}
+.about-text a:not(.see-more):hover,
+.chat-link:hover{color:var(--ac);border-bottom-color:var(--ac-line-2);}
+/* Opens the chat, set as part of the sentence it sits in. */
+.chat-link{display:inline;padding:0;margin:0;font:inherit;letter-spacing:inherit;text-align:inherit;background:none;border-width:0 0 1px;border-radius:0;cursor:pointer;}
+/* What I'm exploring sits a step below the work. */
+.about-minor .about-text p{font-size:1rem !important;line-height:1.65 !important;margin-bottom:1.1em !important;}
+.about-outside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:var(--rail-gap);align-items:center;}
+.about-outside img{display:block;width:100%;height:auto;border-radius:var(--r-card);}
+.about-outside .see-more{margin-top:.2rem;}
+.about .spec .row{grid-template-columns:var(--rail) minmax(0,1fr);gap:var(--rail-gap);padding:.7rem 0;}
+.about .spec .row .v{font-size:.95rem;}
+.ask-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;}
+.ask-list .chat-sugg{font:inherit;font-size:.95rem;color:var(--fg);cursor:pointer;}
+@media (max-width:760px){
+  .about{--rail-gap:1.4rem;}
+  .about-row,.about-outside{grid-template-columns:minmax(0,1fr);row-gap:.6rem;}
+  .about .about-outside h2{margin-bottom:.6rem;}
+  .about header .about-row{row-gap:1.6rem;}
+  .about-outside{row-gap:1.6rem;}
+  .about-outside img{order:-1;}
+  .about .spec .row{grid-template-columns:7.5rem minmax(0,1fr);gap:1rem;}
 }
 
 .meta-block{border-bottom:1px solid var(--edge);padding:clamp(2rem,5vw,2.8rem) 0;}

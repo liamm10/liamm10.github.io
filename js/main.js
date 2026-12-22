@@ -564,7 +564,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (open) log.scrollTop = log.scrollHeight;
     save();
   }
-  function close() { set(false); opener.focus({ preventScroll: true }); }
+  // Closing hands focus back to whatever on the page opened the panel.
+  var from = null;
+  function close() {
+    set(false);
+    var back = from && from.offsetParent ? from : opener;
+    from = null;
+    back.focus({ preventScroll: true });
+  }
   var count = $('.chat-count');
   function size() {
     count.textContent = input.value.length + '/500';
@@ -582,6 +589,7 @@ document.addEventListener('DOMContentLoaded', () => {
     add('user', text);
     history.push({ role: 'user', content: text });
     save();
+    suggest(text);
     var wait = add('wait', 'Looking through Liam\'s work…');
     var bubble = null, sofar = '';
     // Redraws the answer as it grows. aria-busy asks screen readers to wait
@@ -664,5 +672,42 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   document.body.appendChild(root);
   document.documentElement.classList.add('has-chat');
+
+  // Ways into the chat from the page itself. [data-chat-open] is a phrase
+  // that becomes a button once there is a chat to open. [data-chat-ask] is
+  // a section of suggested questions: three show at a time, and one that
+  // has been asked makes way for the next.
+  document.querySelectorAll('[data-chat-open]').forEach(function (span) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chat-link';
+    b.setAttribute('aria-haspopup', 'dialog');
+    b.textContent = span.textContent;
+    b.addEventListener('click', function () { from = b; set(true); input.focus({ preventScroll: true }); });
+    span.replaceWith(b);
+  });
+  var asks = [].slice.call(document.querySelectorAll('[data-chat-ask] .chat-sugg'));
+  asks.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var q = b.textContent.trim();
+      from = b;
+      set(true);
+      if (busy) { input.value = q; size(); input.focus({ preventScroll: true }); return; }
+      log.focus({ preventScroll: true });
+      ask(q);
+    });
+  });
+  function suggest(asked) {
+    var left = 3;
+    asks.forEach(function (b) {
+      var q = b.textContent.trim();
+      if (q === asked) b.dataset.asked = '';
+      b.parentNode.hidden = 'asked' in b.dataset || left-- <= 0;
+    });
+  }
+  history.forEach(function (m) { if (m.role === 'user') suggest(m.content); });
+  suggest();
+  document.querySelectorAll('[data-chat-ask]').forEach(function (s) { s.hidden = false; });
+
   if (saved && saved.open) set(true);
 })();
