@@ -2251,3 +2251,4 @@ h1,h2,h3,.statement{
 
 /* Real product screens on the homepage cards */
 .mock-shot{display:block;width:100%;height:auto;}
+.metric .l--wrap{display:block;max-width:18ch;}
